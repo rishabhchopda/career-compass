@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass — View Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body>
+
+  <div class="a-shell">
+
+    <!-- ============= SIDEBAR ============= -->
+    <aside class="a-sidebar">
+      <div>
+        <div class="a-brand">
+          <div class="a-brand-logo">🧭</div>
+          <div class="a-brand-text">
+            <span class="a-brand-name">CareerCompass</span>
+            <span class="a-brand-tagline">Admin Portal</span>
+          </div>
+        </div>
+
+        <nav class="a-nav-list">
+          <a href="{{ url_for('admin_dashboard') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg></span>
+            <span class="a-nav-label">Dashboard</span>
+          </a>
+          <a href="{{ url_for('admin_students') }}" class="a-nav-item active">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="a-nav-label">Students</span>
+          </a>
+          <a href="{{ url_for('admin_recruiters') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6M9 11h.01M15 11h.01M9 15h.01M15 15h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="a-nav-label">Recruiters</span>
+          </a>
+          <a href="{{ url_for('admin_company_registrations') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3h10l4 4v14H5zM15 3v5h5M8 13h8M8 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="a-nav-label">Company Registrations</span>
+          </a>
+          <a href="{{ url_for('admin_jobs') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2h4a1 1 0 011 1v3H4V7a1 1 0 011-1h4zM4 12h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7z" fill="currentColor"/></svg></span>
+            <span class="a-nav-label">Jobs</span>
+          </a>
+          <a href="{{ url_for('admin_system') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M4 19V9l5-4 5 4v10M14 19V5l6 4v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="a-nav-label">System Overview</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="a-sidebar-bottom">
+        <a href="{{ url_for('admin_logout') }}" class="a-nav-item a-logout-item">
+          <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10 3H5a2 2 0 00-2 2v14a2 2 0 002 2h5v-2H5V5h5V3zm4.6 4L13.2 8.4 15.8 11H8v2h7.8l-2.6 2.6L14.6 17 20 12l-5.4-5z" fill="currentColor"/></svg></span>
+          <span class="a-nav-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============= MAIN CONTENT ============= -->
+    <main class="a-main">
+
+      {% if student %}
+      <header class="a-header">
+        <div>
+          <h1>Student Details</h1>
+          <p>Read-only view — full editing is not available from the Admin Portal.</p>
+        </div>
+        <div class="a-header-actions">
+          <a href="{{ url_for('admin_students') }}" class="a-btn-secondary">&larr; Back to Students</a>
+        </div>
+      </header>
+
+      <div class="a-card">
+        <div class="a-profile-header">
+          <div class="a-profile-avatar-lg">{{ student['first_name'][0]|upper if student['first_name'] else 'S' }}</div>
+          <div>
+            <h2 style="margin:0 0 4px; font-size:19px;">{{ student['first_name'] }} {{ student['last_name'] }}</h2>
+            <p style="margin:0; color:var(--a-text-muted); font-size:13.5px;">{{ student['email'] }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header"><h2>Personal Information</h2></div>
+        <div class="a-info-grid">
+          <div class="a-info-item">
+            <span class="a-info-label">First Name</span>
+            <span class="a-info-value">{{ student['first_name'] }}</span>
+          </div>
+          <div class="a-info-item">
+            <span class="a-info-label">Last Name</span>
+            <span class="a-info-value">{{ student['last_name'] }}</span>
+          </div>
+          <div class="a-info-item">
+            <span class="a-info-label">Email</span>
+            <span class="a-info-value">{{ student['email'] }}</span>
+          </div>
+          <div class="a-info-item">
+            <span class="a-info-label">Phone</span>
+            <span class="a-info-value {{ 'empty' if not student['phone'] }}">{{ student['phone'] or 'Not provided' }}</span>
+          </div>
+          <div class="a-info-item">
+            <span class="a-info-label">Location</span>
+            <span class="a-info-value {{ 'empty' if not student['location'] }}">{{ student['location'] or 'Not provided' }}</span>
+          </div>
+          <div class="a-info-item">
+            <span class="a-info-label">Website</span>
+            <span class="a-info-value {{ 'empty' if not student['website'] }}">{{ student['website'] or 'Not provided' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header"><h2>Career Information</h2></div>
+        <div class="a-info-grid">
+          <div class="a-info-item">
+            <span class="a-info-label">Career Type</span>
+            <span class="a-info-value">{{ student['career_type'] }}</span>
+          </div>
+          <div class="a-info-item">
+            <span class="a-info-label">Preferred Job Type</span>
+            <span class="a-info-value">{{ student['job_preference'] }}</span>
+          </div>
+          <div class="a-info-item">
+            <span class="a-info-label">Target Role</span>
+            <span class="a-info-value">{{ student['target_role'] }}</span>
+          </div>
+        </div>
+
+        <div class="a-info-item" style="margin-top:18px;">
+          <span class="a-info-label">Skills</span>
+          {% if skills %}
+          <div class="a-skill-chips">
+            {% for skill in skills %}
+            <span class="a-skill-chip">{{ skill }}</span>
+            {% endfor %}
+          </div>
+          {% else %}
+          <span class="a-info-value empty">No skills added</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-header"><h2>Statistics</h2></div>
+        <div class="a-stat-grid" style="margin-bottom:0;">
+          <div class="a-stat-card">
+            <div class="a-stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="a-stat-value">{{ applications_sent }}</div>
+            <div class="a-stat-label">Applications Sent</div>
+          </div>
+          <div class="a-stat-card">
+            <div class="a-stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="a-stat-value">{{ interviews_scheduled }}</div>
+            <div class="a-stat-label">Interviews</div>
+          </div>
+          <div class="a-stat-card">
+            <div class="a-stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="a-stat-value">{{ profile_strength }}%</div>
+            <div class="a-stat-label">Profile Completion</div>
+            {% if missing_profile_fields %}<div class="a-stat-note">Missing: {{ missing_profile_fields|join(', ') }}</div>{% endif %}
+          </div>
+          <div class="a-stat-card">
+            <div class="a-stat-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="6" stroke="currentColor" stroke-width="2"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="a-stat-value">{% if skill_score_available and skill_score is not none %}{{ skill_score }} / 100{% else %}Unavailable{% endif %}</div>
+            <div class="a-stat-label">Skill Score</div>
+            <div class="a-stat-note">{% if skill_score_available %}{% if skill_count %}{{ skill_count }} skill{{ 's' if skill_count != 1 else '' }} detected in active resume{% else %}No technical skills detected{% endif %}{% else %}{{ skill_score_msg or 'No active resume uploaded.' }}{% endif %}</div>
+          </div>
+        </div>
+      </div>
+
+      {% else %}
+      <header class="a-header">
+        <div><h1>Student Not Found</h1></div>
+      </header>
+      <div class="a-card">
+        <div class="a-empty-state">
+          <p>This student may have already been deleted.</p>
+          <a href="{{ url_for('admin_students') }}" class="a-btn-primary" style="margin-top:10px; display:inline-flex;">Back to Manage Students</a>
+        </div>
+      </div>
+      {% endif %}
+
+    </main>
+  </div>
+
+  <div class="a-toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

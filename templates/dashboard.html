@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ============= SIDEBAR ============= -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo">🧭</div>
+          <div class="brand-text">
+            <span class="brand-name">CareerCompass</span>
+            <span class="brand-tagline">Smart Job Portal</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a href="{{ url_for('dashboard') }}" class="nav-item active">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="{{ url_for('jobs_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2h4a1 1 0 011 1v3H4V7a1 1 0 011-1h4zM4 12h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7zM9 6h6V4H9v2z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Jobs</span>
+          </a>
+          <a href="{{ url_for('resume_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 2h9l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm8 1.5V8h4.5L14 3.5zM7 12h10v1.5H7V12zm0 4h10v1.5H7V16zm0-8h5v1.5H7V8z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Resume</span>
+          </a>
+          <a href="{{ url_for('resume_builder_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M14.06 4.94l3.75 3.75L7.5 19H3.75v-3.75L14.06 4.94zm4.98-1a1 1 0 010 1.41l-2.1 2.1-3.75-3.75 2.1-2.1a1 1 0 011.41 0l2.34 2.34z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Resume Builder</span>
+          </a>
+          <a href="{{ url_for('resume_ai_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2zm6 13l1.2 2.8L22 19l-2.8 1.2L18 23l-1.2-2.8L14 19l2.8-1.2L18 15zM4 16l.9 2.1L7 19l-2.1.9L4 22l-.9-2.1L1 19l2.1-.9L4 16z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Resume AI</span>
+          </a>
+          <a href="{{ url_for('job_match_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Job Match</span>
+          </a>
+          <a href="{{ url_for('skill_gap_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Skill Gap</span>
+          </a>
+          <a href="{{ url_for('courses_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Courses</span>
+          </a>
+          <a href="{{ url_for('saved_jobs_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 2h12a1 1 0 011 1v18l-7-4-7 4V3a1 1 0 011-1z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Saved Jobs</span>
+          </a>
+          <a href="{{ url_for('application_tracker') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 2h10a1 1 0 011 1v18a1 1 0 01-1 1H7a1 1 0 01-1-1V3a1 1 0 011-1zm2 5h6V5H9v2zm0 4h6v-1.5H9V11zm0 4h6v-1.5H9V15zm0 4h4v-1.5H9V19z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Application Tracker</span>
+          </a>
+          <a href="{{ url_for('profile') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7v1H4v-1z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Profile</span>
+          </a>
+          <a href="{{ url_for('notifications_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a6 6 0 00-6 6v4l-2 4h16l-2-4V8a6 6 0 00-6-6zm0 20a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label-row">
+              <span class="nav-label">Notifications</span>
+              <span class="nav-badge" id="navNotifBadge" style="display:none;"></span>
+            </span>
+          </a>
+          <a href="{{ url_for('settings') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm8.4-3.5a8.4 8.4 0 00-.15-1.55l2.05-1.6-2-3.46-2.42.98a8.5 8.5 0 00-2.68-1.55L14.8 2h-4l-.4 2.32a8.5 8.5 0 00-2.68 1.55l-2.42-.98-2 3.46 2.05 1.6A8.4 8.4 0 003.6 12c0 .53.05 1.05.15 1.55l-2.05 1.6 2 3.46 2.42-.98a8.5 8.5 0 002.68 1.55L9.2 22h4l.4-2.32a8.5 8.5 0 002.68-1.55l2.42.98 2-3.46-2.05-1.6c.1-.5.15-1.02.15-1.55z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}" class="nav-item logout-item">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M10 3H5a2 2 0 00-2 2v14a2 2 0 002 2h5v-2H5V5h5V3zm4.6 4L13.2 8.4 15.8 11H8v2h7.8l-2.6 2.6L14.6 17 20 12l-5.4-5z" fill="currentColor"/></svg>
+          </span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============= MAIN CONTENT ============= -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div>
+          <h1>Good {{ greeting }}, {{ first_name }} <span class="wave">👋</span></h1>
+          <p>{% if pending_actions %}You have <strong>{{ pending_actions }}</strong> pending action{{ 's' if pending_actions != 1 else '' }}.{% else %}You're all caught up.{% endif %} {% if new_match_count %}<strong>{{ new_match_count }}</strong> new job match{{ 'es' if new_match_count != 1 else '' }} today.{% else %}No new job matches today.{% endif %}</p>
+        </div>
+        <div class="header-actions">
+          <a href="{{ url_for('notifications_page') }}" class="icon-btn" id="notifBellBtn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a6 6 0 00-6 6v4l-2 4h16l-2-4V8a6 6 0 00-6-6zm0 20a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22z" fill="currentColor"/></svg>
+            <span class="notif-dot" id="bellNotifBadge" style="display:none;"></span>
+          </a>
+          <div class="avatar-circle" title="{{ full_name }}">{{ initial }}</div>
+        </div>
+      </header>
+
+      <!-- Top Stat Cards -->
+      <section class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon icon-green">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="stat-value">{{ applications_sent }}</div>
+          <div class="stat-label">Applications Sent</div>
+          <div class="stat-delta">{% if applications_week_delta > 0 %}+{{ applications_week_delta }} this week{% elif applications_week_delta < 0 %}{{ applications_week_delta|abs }} fewer than last week{% else %}No new applications this week{% endif %}</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-blue">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="stat-value">{{ interviews_scheduled }}</div>
+          <div class="stat-label">Interviews Scheduled</div>
+          <div class="stat-delta">{% if interviews_week_delta > 0 %}+{{ interviews_week_delta }} this week{% elif interviews_week_delta < 0 %}{{ interviews_week_delta|abs }} fewer than last week{% else %}{% if interviews_scheduled %}No new interviews this week{% else %}No interviews scheduled{% endif %}{% endif %}</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-purple">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="6" stroke="currentColor" stroke-width="2"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="stat-value">{% if skill_score_available and skill_score is not none %}{{ skill_score }} / 100{% else %}Unavailable{% endif %}</div>
+          <div class="stat-label">Skill Score</div>
+          <div class="stat-delta">{% if skill_score_available %}{% if skill_count %}{{ skill_count }} skill{{ 's' if skill_count != 1 else '' }} detected in resume{% else %}No technical skills detected{% endif %}{% else %}{{ skill_score_msg or 'Upload a resume to calculate' }}{% endif %}</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-orange">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="stat-value">{{ profile_strength }}%</div>
+          <div class="stat-label">Profile Strength</div>
+          <div class="stat-delta">{% if missing_profile_fields %}{{ missing_profile_fields|length }} profile item{{ 's' if missing_profile_fields|length != 1 else '' }} remaining{% else %}Profile complete{% endif %}</div>
+        </div>
+      </section>
+
+      <!-- Chart + Side column -->
+      <section class="content-grid">
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h2>Application Activity</h2>
+            <div class="chart-actions"><a href="{{ url_for('application_tracker') }}" class="view-all">View all</a><span class="pill">Last 6 months</span></div>
+          </div>
+          {% if has_activity %}<div class="dashboard-chart-wrap"><canvas id="applicationChart" height="260"></canvas></div>{% else %}<div class="chart-empty"><strong>No application activity yet</strong><span>Apply to jobs to start tracking your career activity.</span><a href="{{ url_for('jobs_page') }}">Find Jobs</a></div>{% endif %}
+          <div class="chart-legend" {% if not has_activity %}style="display:none"{% endif %}>
+            <span class="legend-item"><i class="dot dot-green"></i>Applications</span>
+            <span class="legend-item"><i class="dot dot-orange"></i>Interviews</span>
+          </div>
+        </div>
+
+        <div class="side-col">
+
+          <!-- Top Matches -->
+          <div class="side-card">
+            <div class="side-card-header">
+              <h3>Top Matches Today</h3>
+              <a href="{{ url_for('job_match_page') }}" class="view-all">View all</a>
+            </div>
+            {% if top_matches %}
+            <div class="match-list">
+              {% for match in top_matches %}
+              <a class="match-row" href="{{ url_for('job_detail', job_id=match['id']) }}">
+                <div class="match-avatar">{{ match['company_name'][0]|upper if match['company_name'] else '?' }}</div>
+                <div class="match-info"><div class="match-role">{{ match['title'] }}</div><div class="match-company">{{ match['company_name'] }}</div></div>
+                <span class="match-percent {{ 'high' if match['match_score'] >= 80 else 'mid' }}">{{ match['match_score'] }}% match</span>
+              </a>
+              {% endfor %}
+            </div>
+            {% else %}<div class="dashboard-side-empty">{% if job_match_available %}Open Job Match to calculate your personalized rankings.{% else %}Upload a text-based resume, then open Job Match to calculate personalized rankings.{% endif %}</div>{% endif %}
+          </div>
+
+          <!-- Latest Job Opportunities (real jobs from SQLite) -->
+          <div class="side-card">
+            <div class="side-card-header">
+              <h3>Latest Job Opportunities</h3>
+              <a href="{{ url_for('jobs_page') }}" class="view-all">View all</a>
+            </div>
+            {% if latest_jobs %}
+            <div class="job-opp-list">
+              {% for job in latest_jobs %}
+              <div class="job-opp-row">
+                <div class="job-opp-icon">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2h4a1 1 0 011 1v3H4V7a1 1 0 011-1h4zM4 12h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7z" fill="currentColor"/></svg>
+                </div>
+                <div class="job-opp-info">
+                  <div class="job-opp-title">{{ job['title'] }}</div>
+                  <div class="job-opp-meta">{{ job['company_name'] }} · {{ job['location'] }}{% if job['experience'] %} · {{ job['experience'] }}{% endif %}</div>
+                </div>
+                <span class="job-opp-badge">{{ job['job_type'] }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <div class="job-opp-empty">No open positions right now — check back soon.</div>
+            {% endif %}
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast for "coming soon" nav items -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Server-rendered context handed to dashboard.js
+    window.__DASHBOARD_DATA__ = {
+      chart: {{ chart_data|tojson }}
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/notification_badge.js') }}"></script>
+</body>
+</html>

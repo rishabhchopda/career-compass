@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerCompass — Resume Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/resume_builder.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo">🧭</div>
+          <div class="brand-text">
+            <span class="brand-name">CareerCompass</span>
+            <span class="brand-tagline">Smart Job Portal</span>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <a href="{{ url_for('dashboard') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="{{ url_for('jobs_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2h4a1 1 0 011 1v3H4V7a1 1 0 011-1h4zM4 12h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7zM9 6h6V4H9v2z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Jobs</span>
+          </a>
+          <a href="{{ url_for('resume_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h9l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm8 1.5V8h4.5L14 3.5zM7 12h10v1.5H7V12zm0 4h10v1.5H7V16zm0-8h5v1.5H7V8z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Resume</span>
+          </a>
+          <a href="{{ url_for('resume_builder_page') }}" class="nav-item active">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M14.06 4.94l3.75 3.75L7.5 19H3.75v-3.75L14.06 4.94zm4.98-1a1 1 0 010 1.41l-2.1 2.1-3.75-3.75 2.1-2.1a1 1 0 011.41 0l2.34 2.34z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Resume Builder</span>
+          </a>
+          <a href="{{ url_for('resume_ai_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2zm6 13l1.2 2.8L22 19l-2.8 1.2L18 23l-1.2-2.8L14 19l2.8-1.2L18 15zM4 16l.9 2.1L7 19l-2.1.9L4 22l-.9-2.1L1 19l2.1-.9L4 16z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Resume AI</span>
+          </a>
+          <a href="{{ url_for('job_match_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Job Match</span>
+          </a>
+          <a href="{{ url_for('skill_gap_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Skill Gap</span>
+          </a>
+          <a href="{{ url_for('courses_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Courses</span>
+          </a>
+          <a href="{{ url_for('saved_jobs_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h12a1 1 0 011 1v18l-7-4-7 4V3a1 1 0 011-1z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Saved Jobs</span>
+          </a>
+          <a href="{{ url_for('application_tracker') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 2h10a1 1 0 011 1v18a1 1 0 01-1 1H7a1 1 0 01-1-1V3a1 1 0 011-1zm2 5h6V5H9v2zm0 4h6v-1.5H9V11zm0 4h6v-1.5H9V15zm0 4h4v-1.5H9V19z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Application Tracker</span>
+          </a>
+          <a href="{{ url_for('profile') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7v1H4v-1z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Profile</span>
+          </a>
+          <a href="{{ url_for('notifications_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2a6 6 0 00-6 6v4l-2 4h16l-2-4V8a6 6 0 00-6-6zm0 20a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22z" fill="currentColor"/></svg></span>
+            <span class="nav-label-row">
+              <span class="nav-label">Notifications</span>
+              <span class="nav-badge" id="navNotifBadge" style="display:none;"></span>
+            </span>
+          </a>
+          <a href="{{ url_for('settings') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm8.4-3.5a8.4 8.4 0 00-.15-1.55l2.05-1.6-2-3.46-2.42.98a8.5 8.5 0 00-2.68-1.55L14.8 2h-4l-.4 2.32a8.5 8.5 0 00-2.68 1.55l-2.42-.98-2 3.46 2.05 1.6A8.4 8.4 0 003.6 12c0 .53.05 1.05.15 1.55l-2.05 1.6 2 3.46 2.42-.98a8.5 8.5 0 002.68 1.55L9.2 22h4l.4-2.32a8.5 8.5 0 002.68-1.55l2.42.98 2-3.46-2.05-1.6c.1-.5.15-1.02.15-1.55z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}" class="nav-item logout-item">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M10 3H5a2 2 0 00-2 2v14a2 2 0 002 2h5v-2H5V5h5V3zm4.6 4L13.2 8.4 15.8 11H8v2h7.8l-2.6 2.6L14.6 17 20 12l-5.4-5z" fill="currentColor"/></svg>
+          </span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content rb-main">
+      <!-- HEADER -->
+      <div class="rb-header">
+        <h1>Resume Builder</h1>
+        <p>Choose a template then fill in your details — live preview updates as you type</p>
+      </div>
+
+      <!-- STEP 1 TEMPLATE PICKER (Matching Screenshot 2) -->
+      <section class="rb-template-section">
+        <h2 class="rb-step-title">Step 1 — Pick your template</h2>
+        <p class="rb-step-subtext">You can switch templates anytime. All your data is preserved.</p>
+
+        <div class="rb-template-grid">
+          <!-- 1. Professional (Classic) -->
+          <div class="rb-tpl-card {% if selected_template in ['classic', 'professional'] %}active{% endif %}" data-tpl="classic">
+            <div class="rb-tpl-check">✓</div>
+            <div class="rb-tpl-preview-box pro">
+              <div class="th-head-bar">YOUR NAME</div>
+              <div style="padding: 6px;">
+                <div class="th-sec"></div>
+                <div class="th-line"></div>
+                <div class="th-line short"></div>
+              </div>
+            </div>
+            <div class="rb-tpl-info">
+              <h3>Professional</h3>
+              <p>Classic two-tone header, clean serif lines — ideal for corporate & finance roles</p>
+            </div>
+          </div>
+
+          <!-- 2. Modern -->
+          <div class="rb-tpl-card {% if selected_template == 'modern' %}active{% endif %}" data-tpl="modern">
+            <div class="rb-tpl-check">✓</div>
+            <div class="rb-tpl-preview-box mod">
+              <div class="th-side-bar">YOUR NAME</div>
+              <div class="th-main-bar">
+                <div class="th-line teal"></div>
+                <div class="th-line"></div>
+                <div class="th-line short"></div>
+              </div>
+            </div>
+            <div class="rb-tpl-info">
+              <h3>Modern</h3>
+              <p>Bold emerald sidebar with white content — great for tech startups & product roles</p>
+            </div>
+          </div>
+
+          <!-- 3. Minimal -->
+          <div class="rb-tpl-card {% if selected_template == 'minimal' %}active{% endif %}" data-tpl="minimal">
+            <div class="rb-tpl-check">✓</div>
+            <div class="rb-tpl-preview-box min">
+              <div class="th-title-line">YOUR NAME</div>
+              <div class="th-line"></div>
+              <div class="th-line short"></div>
+            </div>
+            <div class="rb-tpl-info">
+              <h3>Minimal</h3>
+              <p>Ultra-clean black & white typography — lets your content speak for itself</p>
+            </div>
+          </div>
+
+          <!-- 4. Creative -->
+          <div class="rb-tpl-card {% if selected_template == 'creative' %}active{% endif %}" data-tpl="creative">
+            <div class="rb-tpl-check">✓</div>
+            <div class="rb-tpl-preview-box cre">
+              <div class="th-head-grad">YOUR NAME</div>
+              <div class="th-card-sec">
+                <div class="th-line teal"></div>
+                <div class="th-line short"></div>
+              </div>
+            </div>
+            <div class="rb-tpl-info">
+              <h3>Creative</h3>
+              <p>Vibrant teal gradient header with card-style sections — perfect for design & UX roles</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selection Footer Bar -->
+        <div class="rb-selection-bar">
+          <div class="rb-selected-label">
+            <span class="rb-dot-green"></span>
+            Selected: <span class="rb-selected-name" id="selectedTplDisplay">
+              {% if selected_template == 'modern' %}Modern{% elif selected_template == 'minimal' %}Minimal{% elif selected_template == 'creative' %}Creative{% else %}Professional{% endif %}
+            </span>
+          </div>
+          <button class="rb-use-tpl-btn" type="button" id="useTplBtn">
+            Use This Template →
+          </button>
+        </div>
+      </section>
+
+      <!-- WORKSPACE GRID (EDITOR + PREVIEW) -->
+      <div class="rb-workspace">
+        <!-- LEFT EDITOR -->
+        <div class="rb-editor-card">
+          <div class="rb-tabs">
+            <button class="rb-tab active" data-tab="personal" type="button">Personal</button>
+            <button class="rb-tab" data-tab="summary" type="button">Summary</button>
+            <button class="rb-tab" data-tab="education" type="button">Education</button>
+            <button class="rb-tab" data-tab="experience" type="button">Experience</button>
+            <button class="rb-tab" data-tab="projects" type="button">Projects</button>
+            <button class="rb-tab" data-tab="skills" type="button">Skills</button>
+            <button class="rb-tab" data-tab="certifications" type="button">Certifications</button>
+          </div>
+
+          <!-- Pane 1: Personal -->
+          <div class="rb-tab-pane active" id="pane-personal">
+            <h3>Personal Information</h3>
+            <div class="rb-form-grid">
+              <div class="rb-field full-width"><label>Full Name</label><input type="text" id="inpName" placeholder="Your full name" /></div>
+              <div class="rb-field"><label>Email</label><input type="email" id="inpEmail" placeholder="you@example.com" /></div>
+              <div class="rb-field"><label>Phone</label><input type="text" id="inpPhone" placeholder="Your phone number" /></div>
+              <div class="rb-field"><label>Location</label><input type="text" id="inpLocation" placeholder="City, Country" /></div>
+              <div class="rb-field"><label>LinkedIn</label><input type="text" id="inpLinkedin" placeholder="linkedin.com/in/username" /></div>
+              <div class="rb-field"><label>GitHub</label><input type="text" id="inpGithub" placeholder="github.com/username" /></div>
+              <div class="rb-field"><label>Portfolio</label><input type="text" id="inpPortfolio" placeholder="yoursite.dev" /></div>
+            </div>
+          </div>
+
+          <!-- Pane 2: Summary -->
+          <div class="rb-tab-pane" id="pane-summary">
+            <h3>Professional Summary</h3>
+            <div class="rb-field full-width">
+              <label>Summary</label>
+              <textarea id="inpSummary" rows="5" placeholder="Passionate software developer with 2+ years experience building web applications..."></textarea>
+            </div>
+          </div>
+
+          <!-- Pane 3: Education -->
+          <div class="rb-tab-pane" id="pane-education">
+            <div class="rb-pane-header">
+              <h3>Education</h3>
+              <button class="rb-add-btn" type="button" id="addEduBtn">+ Add Education</button>
+            </div>
+            <div id="eduList"></div>
+          </div>
+
+          <!-- Pane 4: Experience -->
+          <div class="rb-tab-pane" id="pane-experience">
+            <div class="rb-pane-header">
+              <h3>Work Experience</h3>
+              <button class="rb-add-btn" type="button" id="addExpBtn">+ Add Experience</button>
+            </div>
+            <div id="expList"></div>
+          </div>
+
+          <!-- Pane 5: Projects -->
+          <div class="rb-tab-pane" id="pane-projects">
+            <div class="rb-pane-header">
+              <h3>Projects</h3>
+              <button class="rb-add-btn" type="button" id="addProjBtn">+ Add Project</button>
+            </div>
+            <div id="projList"></div>
+          </div>
+
+          <!-- Pane 6: Skills -->
+          <div class="rb-tab-pane" id="pane-skills">
+            <h3>Technical Skills</h3>
+            <div class="rb-field full-width">
+              <label>Skills (comma separated)</label>
+              <textarea id="inpSkills" rows="4" placeholder="Python, JavaScript, React, Node.js, SQL, Git, AWS"></textarea>
+              <div class="rb-help">Separate skills with commas. They will render as chips in live preview.</div>
+            </div>
+          </div>
+
+          <!-- Pane 7: Certifications -->
+          <div class="rb-tab-pane" id="pane-certifications">
+            <div class="rb-pane-header">
+              <h3>Certifications</h3>
+              <button class="rb-add-btn" type="button" id="addCertBtn">+ Add Certification</button>
+            </div>
+            <div id="certList"></div>
+          </div>
+
+          <div style="margin-top:24px; display:flex; gap:12px;">
+            <button class="rb-btn rb-btn-primary" type="button" id="saveResumeBtn">Save Resume</button>
+            <button class="rb-btn rb-btn-outline" type="button" id="downloadPdfBtn">Download PDF</button>
+          </div>
+        </div>
+
+        <!-- RIGHT PREVIEW -->
+        <div class="rb-preview-card">
+          <div class="rb-preview-toolbar">
+            <div class="rb-preview-title">Live Resume Preview</div>
+            <span class="rb-preview-tag" id="tplTag">
+              {% if selected_template == 'modern' %}Modern ATS{% elif selected_template == 'minimal' %}Minimal ATS{% elif selected_template == 'creative' %}Creative ATS{% else %}Classic ATS{% endif %}
+            </span>
+          </div>
+
+          <div class="rb-paper-wrapper">
+            <div class="rb-paper tpl-{{ selected_template }}" id="resumePaper">
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    window.__INITIAL_RESUME__ = {{ resume_data_json|safe }};
+    window.__INITIAL_TEMPLATE__ = "{{ selected_template }}";
+  </script>
+  <script src="{{ url_for('static', filename='js/notification_badge.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/resume_builder.js') }}"></script>
+</body>
+</html>

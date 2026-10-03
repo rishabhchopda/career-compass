@@ -1,0 +1,407 @@
+/* ==========================================================
+   CareerCompass — Job Match Module CSS
+   ========================================================== */
+
+.active-resume-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+}
+
+.resume-info-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.resume-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  color: #059669;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resume-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted, #64748B);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.resume-filename {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-main, #0F172A);
+  margin: 0;
+}
+
+.refresh-matches-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #E2E8F0);
+  background: var(--surface, #fff);
+  color: var(--text-main, #0F172A);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition, 0.2s);
+}
+
+.refresh-matches-btn:hover {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.results-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.results-header-bar h2 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main, #0F172A);
+  margin: 0;
+}
+
+.results-count-text {
+  font-size: 13px;
+  color: var(--text-muted, #64748B);
+}
+
+/* Match Cards Grid */
+.job-match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 20px;
+}
+
+.match-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.match-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0,0,0,0.1));
+}
+
+.match-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.company-logo-circle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.company-logo-circle.bg-0 { background: #4F46E5; }
+.company-logo-circle.bg-1 { background: #EF4444; }
+.company-logo-circle.bg-2 { background: #EC4899; }
+.company-logo-circle.bg-3 { background: #F59E0B; }
+.company-logo-circle.bg-4 { background: #10B981; }
+
+.match-score-pill {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.match-score-pill.high {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+
+.match-score-pill.medium {
+  background: #FFFBEB;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+.match-score-pill.low {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+
+.match-job-title {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main, #0F172A);
+  margin: 0 0 2px;
+}
+
+.match-company-name {
+  font-size: 13px;
+  color: var(--text-muted, #64748B);
+  margin: 0;
+}
+
+.match-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted, #64748B);
+  margin-bottom: 14px;
+}
+
+.match-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.match-tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #E2E8F0;
+}
+
+.match-tag.remote {
+  background: #ECFDF5;
+  color: #047857;
+  border-color: #A7F3D0;
+}
+
+/* Component Breakdown Row */
+.component-scores-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  background: #F8FAFC;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+}
+
+.comp-score-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.comp-name { color: var(--text-muted, #64748B); }
+.comp-val { font-weight: 700; color: var(--text-main, #0F172A); }
+
+/* Explanations */
+.why-match-box {
+  background: #F8FAFC;
+  border-left: 3px solid #10B981;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--text-muted, #475569);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.why-match-box strong { color: var(--text-main, #0F172A); }
+
+.missing-skills-box {
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+
+.missing-label {
+  font-weight: 600;
+  color: #DC2626;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.missing-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.missing-chip {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* Card Actions */
+.match-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.match-btn-apply {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #10B981;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.match-btn-apply:hover { background: #059669; }
+.match-btn-apply.applied, .match-btn-apply:disabled { background: #94A3B8; cursor: default; }
+
+.match-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #E2E8F0);
+  background: var(--surface, #fff);
+  color: var(--text-muted, #64748B);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.match-btn-icon:hover {
+  background: #F8FAFC;
+  color: var(--text-main, #0F172A);
+}
+
+.match-btn-icon.saved {
+  background: #ECFDF5;
+  color: #059669;
+  border-color: #A7F3D0;
+}
+
+/* Empty Card */
+.job-match-empty-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: 14px;
+  padding: 60px 24px;
+  text-align: center;
+  max-width: 600px;
+  margin: 40px auto;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+}
+
+.empty-state-icon {
+  font-size: 44px;
+  margin-bottom: 16px;
+}
+
+.job-match-empty-card h3 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main, #0F172A);
+  margin: 0 0 8px;
+}
+
+.job-match-empty-card p {
+  font-size: 14px;
+  color: var(--text-muted, #64748B);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.btn-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #10B981;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Skeleton */
+.job-match-loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 20px;
+}
+
+.match-skel {
+  height: 240px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 37%, #F1F5F9 63%);
+  background-size: 400% 100%;
+  animation: match-shimmer 1.4s ease infinite;
+}
+
+@keyframes match-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (max-width: 650px) {
+  .job-match-grid { grid-template-columns: 1fr; }
+  .active-resume-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+}

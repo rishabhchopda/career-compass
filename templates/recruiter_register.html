@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerCompass — Company Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter.css') }}">
+</head>
+<body>
+  <main class="r-login-shell r-company-registration-shell">
+    <section class="r-login-card r-company-registration-card" aria-labelledby="companyRegistrationTitle">
+      <div class="r-login-brand r-company-registration-brand">
+        <div class="r-brand-logo">🧭</div>
+        <div class="r-brand-text">
+          <span class="r-brand-name">CareerCompass</span>
+          <span class="r-brand-tagline">Company verification</span>
+        </div>
+      </div>
+      <header class="r-login-header">
+        <h1 id="companyRegistrationTitle">Register your company</h1>
+        <p>Submit your company details for admin verification. Your recruiter account is activated only after approval.</p>
+      </header>
+
+      <form id="companyRegistrationForm" class="r-company-registration-form" novalidate>
+        <fieldset>
+          <legend>Company information</legend>
+          <div class="r-field-row">
+            <div class="r-field-group"><label for="companyName">Company Name</label><input id="companyName" name="company_name" type="text" required></div>
+            <div class="r-field-group"><label for="companyEmail">Company Email</label><input id="companyEmail" name="company_email" type="email" required></div>
+            <div class="r-field-group"><label for="companyPhone">Company Phone</label><input id="companyPhone" name="company_phone" type="tel" required></div>
+            <div class="r-field-group"><label for="companyWebsite">Website <small>(optional)</small></label><input id="companyWebsite" name="company_website" type="url" placeholder="https://example.com"></div>
+            <div class="r-field-group"><label for="industry">Industry</label><input id="industry" name="industry" type="text" required></div>
+            <div class="r-field-group"><label for="companySize">Company Size</label><input id="companySize" name="company_size" type="text" placeholder="e.g. 51–200" required></div>
+          </div>
+          <div class="r-field-group"><label for="companyLocation">Company Location</label><input id="companyLocation" name="company_location" type="text" required></div>
+          <div class="r-field-group"><label for="companyDescription">Company Description</label><textarea id="companyDescription" name="company_description" rows="4" required></textarea></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Recruiter information</legend>
+          <div class="r-field-row">
+            <div class="r-field-group"><label for="recruiterName">Recruiter Full Name</label><input id="recruiterName" name="recruiter_name" type="text" required></div>
+            <div class="r-field-group"><label for="recruiterDesignation">Designation</label><input id="recruiterDesignation" name="recruiter_designation" type="text" required></div>
+            <div class="r-field-group"><label for="recruiterContact">Contact Number</label><input id="recruiterContact" name="recruiter_contact" type="tel" required></div>
+            <div class="r-field-group"><label for="recruiterEmail">Recruiter Email</label><input id="recruiterEmail" name="recruiter_email" type="email" required></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Login information</legend>
+          <div class="r-field-row">
+            <div class="r-field-group"><label for="loginEmail">Login Email</label><input id="loginEmail" name="login_email" type="email" required></div>
+            <div class="r-field-group"><label for="password">Password</label><input id="password" name="password" type="password" minlength="8" required></div>
+          </div>
+          <div class="r-field-group r-field-group-half"><label for="confirmPassword">Confirm Password</label><input id="confirmPassword" name="confirm_password" type="password" minlength="8" required></div>
+        </fieldset>
+
+        <p class="r-error-msg r-company-registration-error" id="registrationError" role="alert"></p>
+        <button class="r-btn-primary r-company-registration-submit" type="submit">Submit for Review</button>
+      </form>
+      <p class="r-login-footer">Already approved? <a href="{{ url_for('recruiter_login') }}">Recruiter sign in</a></p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('companyRegistrationForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const payload = Object.fromEntries(new FormData(form));
+      const error = document.getElementById('registrationError');
+      error.textContent = '';
+      try {
+        const response = await fetch('/api/recruiter/register', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          error.textContent = Object.values(data.errors || {})[0] || 'Registration could not be submitted.';
+          return;
+        }
+        window.alert(data.message);
+        window.location.href = data.redirect;
+      } catch {
+        error.textContent = 'Network error. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>

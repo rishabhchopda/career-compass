@@ -1,0 +1,258 @@
+/* ==========================================================
+   CareerCompass — Student Notification System
+   Supplemental stylesheet: loaded alongside dashboard.css and
+   reuses its :root design tokens and sidebar styles. Only adds
+   the components specific to the Notifications page.
+   ========================================================== */
+
+/* ---- Controls row ---- */
+.notif-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.notif-tabs {
+  display: flex;
+  gap: 6px;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.notif-tab {
+  border: none;
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: calc(var(--radius-sm) - 4px);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+
+.notif-tab:hover { color: var(--text-main); }
+
+.notif-tab.active {
+  background: #fff;
+  color: var(--primary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.mark-all-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+
+.mark-all-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.mark-all-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Notification list & cards ---- */
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notif-card {
+  display: flex;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  position: relative;
+}
+
+.notif-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.notif-card.unread {
+  background: rgba(16, 185, 129, 0.045);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.notif-card .unread-dot {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.notif-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-icon svg { width: 20px; height: 20px; }
+
+.notif-body { flex: 1; min-width: 0; }
+
+.notif-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.notif-title {
+  font-size: 14.5px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.notif-card.unread .notif-title { font-weight: 700; }
+
+.notif-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.notif-message {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.notif-job-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notif-chip {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  background: #F1F5F9;
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.notif-chip svg { width: 12px; height: 12px; }
+
+/* ---- Empty state ---- */
+.notif-empty-state {
+  text-align: center;
+  padding: 70px 20px;
+  color: var(--text-muted);
+}
+
+.notif-empty-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-empty-icon svg { width: 28px; height: 28px; }
+
+.notif-empty-state h3 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 6px;
+}
+
+.notif-empty-state p {
+  font-size: 13.5px;
+  margin: 0;
+}
+
+/* ---- Loading skeleton ---- */
+.notif-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notif-skel {
+  height: 88px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 37%, #F1F5F9 63%);
+  background-size: 400% 100%;
+  animation: notif-shimmer 1.4s ease infinite;
+}
+
+@keyframes notif-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---- Toast (reused pattern) ---- */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--sidebar);
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 280ms cubic-bezier(0.2, 0, 0, 1);
+  z-index: 999;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.error { background: #EF4444; }
+.toast.success { background: var(--primary); }
+
+/* ---- Responsive ---- */
+@media (max-width: 560px) {
+  .notif-controls { flex-direction: column; align-items: stretch; }
+  .notif-title-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+}

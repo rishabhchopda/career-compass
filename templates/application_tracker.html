@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCompass — Application Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/application_tracker.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand"><div class="brand-logo">🧭</div><div class="brand-text"><span class="brand-name">CareerCompass</span><span class="brand-tagline">Smart Job Portal</span></div></div>
+        <nav class="nav-list">
+          <a href="{{ url_for('dashboard') }}" class="nav-item"><span class="nav-label">Dashboard</span></a>
+          <a href="{{ url_for('jobs_page') }}" class="nav-item"><span class="nav-label">Jobs</span></a>
+          <a href="{{ url_for('resume_page') }}" class="nav-item"><span class="nav-label">Resume</span></a>
+          <a href="{{ url_for('resume_builder_page') }}" class="nav-item"><span class="nav-label">Resume Builder</span></a>
+          <a href="{{ url_for('resume_ai_page') }}" class="nav-item"><span class="nav-label">Resume AI</span></a>
+          <a href="{{ url_for('job_match_page') }}" class="nav-item"><span class="nav-label">Job Match</span></a>
+          <a href="{{ url_for('skill_gap_page') }}" class="nav-item"><span class="nav-label">Skill Gap</span></a>
+          <a href="{{ url_for('courses_page') }}" class="nav-item"><span class="nav-label">Courses</span></a>
+          <a href="{{ url_for('saved_jobs_page') }}" class="nav-item"><span class="nav-label">Saved Jobs</span></a>
+          <a href="{{ url_for('application_tracker') }}" class="nav-item active"><span class="nav-label">Application Tracker</span></a>
+          <a href="{{ url_for('profile') }}" class="nav-item"><span class="nav-label">Profile</span></a>
+          <a href="{{ url_for('notifications_page') }}" class="nav-item"><span class="nav-label">Notifications</span></a>
+          <a href="{{ url_for('settings') }}" class="nav-item"><span class="nav-label">Settings</span></a>
+        </nav>
+      </div>
+      <div class="sidebar-bottom"><a href="{{ url_for('logout') }}" class="nav-item logout-item"><span class="nav-label">Logout</span></a></div>
+    </aside>
+
+    <main class="main-content tracker-main">
+      <header class="tracker-header">
+        <div><h1>Application Tracker</h1><p>Track all your job applications and stay on top of your progress.</p></div>
+        <div class="tracker-avatar" title="{{ full_name }}">{{ initial }}</div>
+      </header>
+
+      <form class="tracker-controls" method="get">
+        <label class="tracker-search"><span>⌕</span><input type="search" name="search" value="{{ search }}" placeholder="Search job, company, or location"></label>
+        <select name="sort" aria-label="Sort applications" onchange="this.form.submit()">
+          <option value="updated" {% if sort == 'updated' %}selected{% endif %}>Last updated</option>
+          <option value="applied" {% if sort == 'applied' %}selected{% endif %}>Application date</option>
+          <option value="company" {% if sort == 'company' %}selected{% endif %}>Company</option>
+          <option value="status" {% if sort == 'status' %}selected{% endif %}>Status</option>
+        </select>
+        <button type="submit" class="tracker-filter-button">Search</button>
+      </form>
+
+      <nav class="tracker-filters" aria-label="Application status filters">
+        {% for status in ['All', 'Applied', 'Shortlisted', 'OA', 'Interview', 'Offer', 'Rejected'] %}
+          <a href="{{ url_for('application_tracker', status=status, search=search, sort=sort) }}" class="tracker-filter {% if active_status == status %}is-active{% endif %}">
+            {{ status }} <span>{{ status_counts['Total'] if status == 'All' else status_counts[status] }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+
+      <div class="tracker-layout">
+        <section class="tracker-list" aria-label="Applications">
+          {% if applications %}
+            {% for application in applications %}
+              <article class="application-card">
+                <div class="application-topline">
+                  <div class="company-logo" aria-label="{{ application['company_name'] }} logo fallback">{{ application['company_initial'] }}</div>
+                  <div class="application-title-block">
+                    <div class="application-title-row"><h2>{{ application['job_title'] }}</h2><span class="status-badge status-{{ application['status']|lower }}">{{ application['status'] }}</span></div>
+                    <p>{{ application['company_name'] }} <span>•</span> {{ application['job_location'] or 'Location unavailable' }}</p>
+                    <p class="application-experience">{% if application['job_experience'] %}Experience: {{ application['job_experience'] }}{% else %}Experience not specified{% endif %}</p>
+                  </div>
+                  <a class="application-view" href="{{ url_for('job_detail', job_id=application['job_id']) }}">View details</a>
+                </div>
+                <div class="application-timeline" aria-label="Application progression">
+                  {% for stage in application['timeline'] %}
+                    <div class="timeline-stage {% if stage['completed'] %}is-complete{% endif %}">
+                      <span class="timeline-dot">{% if stage['completed'] %}✓{% else %}○{% endif %}</span><span>{{ stage['status'] }}</span>
+                    </div>
+                  {% endfor %}
+                  {% if application['status'] == 'Rejected' %}
+                    <div class="timeline-stage is-rejected"><span class="timeline-dot">!</span><span>Rejected</span></div>
+                  {% endif %}
+                </div>
+                <footer class="application-meta"><span>Applied on: {{ application['applied_display'] }}</span><span>Last updated: {{ application['updated_display'] }}</span>{% if application['status'] == 'Rejected' %}<a href="{{ url_for('application_rejection_feedback_page', application_id=application['id']) }}" class="rejection-feedback-btn" style="color:#EF4444; font-weight:600; text-decoration:none; margin-left:auto;">[View Rejection Feedback]</a>{% endif %}</footer>
+              </article>
+            {% endfor %}
+          {% else %}
+            <section class="tracker-empty"><div>⌁</div><h2>No applications found</h2><p>{% if search or active_status != 'All' %}Try changing your search or filter.{% else %}Applications you submit will appear here with their real recruiter status updates.{% endif %}</p><a href="{{ url_for('jobs_page') }}">Browse jobs</a></section>
+          {% endif %}
+        </section>
+
+        <aside class="tracker-side">
+          <section class="summary-card">
+            <h2>Application Summary</h2>
+            <div class="summary-donut" style="background: {{ donut_background }}"><div><strong>{{ status_counts['Total'] }}</strong><span>Total</span></div></div>
+            <div class="summary-legend">
+              {% for status in ['Applied', 'Shortlisted', 'OA', 'Interview', 'Offer', 'Rejected'] %}<div><i class="legend-{{ status|lower }}"></i><span>{{ status }}</span><strong>{{ status_counts[status] }}</strong></div>{% endfor %}
+            </div>
+          </section>
+          <section class="summary-card"><h2>Calendar</h2><p class="side-empty">No application, OA, or interview dates have been recorded yet.</p></section>
+          <section class="summary-card"><h2>Upcoming Reminders</h2><p class="side-empty">There are no upcoming reminders from your current application records.</p></section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerCompass — Review Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <style>
+    /* Verification Module Styles */
+    .a-trust-card { background: #fdfdfd; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .a-trust-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .a-trust-score-hero { display: flex; align-items: center; gap: 16px; background: #f1f5f9; padding: 16px 20px; border-radius: 8px; margin-bottom: 16px; }
+    .a-trust-score-number { font-size: 2.2rem; font-weight: 700; color: #0f172a; }
+    .a-trust-level-badge { padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; }
+    .trust-high { background: #dcfce7; color: #166534; }
+    .trust-trusted { background: #e0f2fe; color: #075985; }
+    .trust-moderate { background: #fef9c3; color: #854d0e; }
+    .trust-low { background: #ffedd5; color: #9a3412; }
+    .trust-risk { background: #fee2e2; color: #991b1b; }
+    .a-trust-disclaimer { font-size: 0.82rem; color: #64748b; background: #f8fafc; border-left: 3px solid #0284c7; padding: 8px 12px; border-radius: 4px; margin-bottom: 16px; }
+    .a-param-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .a-param-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; }
+    .a-param-label { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+    .a-param-value { font-size: 1.1rem; font-weight: 600; color: #1e293b; margin-top: 2px; }
+    .a-evidence-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .a-evidence-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .a-evidence-claim { font-weight: 500; color: #0f172a; }
+    .a-evidence-source { font-size: 0.85rem; color: #64748b; }
+    .a-evidence-link { font-size: 0.85rem; font-weight: 500; color: #0284c7; text-decoration: none; }
+    .a-evidence-link:hover { text-decoration: underline; }
+    .a-warning-box { background: #fff7ed; border: 1px solid #ffedd5; border-radius: 6px; padding: 12px 16px; margin-top: 12px; color: #9a3412; font-size: 0.9rem; }
+    .a-warning-box ul { margin: 6px 0 0 18px; padding: 0; }
+
+    /* ── Five-Year Performance Section ──────────────────────────── */
+    .a-section-divider { border: none; border-top: 1px solid #e2e8f0; margin: 20px 0; }
+    .a-section-h3 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.6px; color: #475569; font-weight: 700; margin: 0 0 10px 0; }
+    .a-perf-insufficient {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #94a3b8;
+      border-radius: 6px; padding: 12px 14px; font-size: 0.88rem; color: #475569;
+    }
+    .a-perf-insufficient svg { flex-shrink: 0; margin-top: 2px; }
+    .a-perf-meta { margin-top: 8px; font-size: 0.82rem; color: #94a3b8; }
+    .a-perf-table-wrap { overflow-x: auto; margin-top: 6px; }
+    .a-perf-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .a-perf-table th { background: #f1f5f9; color: #475569; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px; padding: 8px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    .a-perf-table td { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; color: #1e293b; vertical-align: top; }
+    .a-perf-table tr:last-child td { border-bottom: none; }
+    .a-trend-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+    .trend-up   { background: #dcfce7; color: #166534; }
+    .trend-down { background: #fee2e2; color: #991b1b; }
+    .trend-stable { background: #e0f2fe; color: #075985; }
+    .trend-unknown { background: #f1f5f9; color: #64748b; }
+
+    /* ── Hiring Trend Section ───────────────────────────────────── */
+    .a-hiring-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+    @media (max-width: 700px) { .a-hiring-grid { grid-template-columns: 1fr; } }
+    .a-hiring-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; }
+    .a-hiring-subtitle { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin: 0 0 10px 0; }
+    .a-hiring-stat-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+    .a-hiring-number { font-size: 1.8rem; font-weight: 700; color: #0f172a; }
+    .a-hiring-label { font-size: 0.85rem; color: #64748b; }
+    .a-bar-chart { display: flex; flex-direction: column; gap: 6px; }
+    .a-bar-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .a-bar-year { width: 36px; color: #64748b; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .a-bar-outer { flex: 1; height: 14px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+    .a-bar-inner { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); border-radius: 3px; transition: width 0.4s ease; }
+    .a-bar-count { width: 36px; text-align: right; color: #334155; flex-shrink: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .a-hiring-note { font-size: 0.88rem; color: #64748b; margin: 0; }
+    .a-hiring-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .a-hiring-chip { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 3px 10px; font-size: 0.8rem; color: #334155; }
+    .a-hiring-chip .chip-label { font-weight: 600; color: #475569; margin-right: 4px; }
+    .a-trend-row { margin-top: 10px; font-size: 0.85rem; color: #475569; }
+    .trend-text-up   { color: #16a34a; font-weight: 700; }
+    .trend-text-down { color: #dc2626; font-weight: 700; }
+    .trend-text-neutral { color: #64748b; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="a-shell">
+    <aside class="a-sidebar">
+      <div>
+        <div class="a-brand"><div class="a-brand-logo">🧭</div><div class="a-brand-text"><span class="a-brand-name">CareerCompass</span><span class="a-brand-tagline">Admin Portal</span></div></div>
+        <nav class="a-nav-list">
+          <a href="{{ url_for('admin_dashboard') }}" class="a-nav-item"><span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg></span><span class="a-nav-label">Dashboard</span></a>
+          <a href="{{ url_for('admin_students') }}" class="a-nav-item"><span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="a-nav-label">Students</span></a>
+          <a href="{{ url_for('admin_recruiters') }}" class="a-nav-item"><span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6M9 11h.01M15 11h.01M9 15h.01M15 15h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="a-nav-label">Recruiters</span></a>
+          <a href="{{ url_for('admin_company_registrations') }}" class="a-nav-item active"><span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3h10l4 4v14H5zM15 3v5h5M8 13h8M8 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="a-nav-label">Company Registrations</span></a>
+          <a href="{{ url_for('admin_jobs') }}" class="a-nav-item"><span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2h4a1 1 0 011 1v3H4V7a1 1 0 011-1h4zM4 12h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7z" fill="currentColor"/></svg></span><span class="a-nav-label">Jobs</span></a>
+          <a href="{{ url_for('admin_system') }}" class="a-nav-item"><span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M4 19V9l5-4 5 4v10M14 19V5l6 4v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="a-nav-label">System Overview</span></a>
+        </nav>
+      </div>
+      <div class="a-sidebar-bottom"><a href="{{ url_for('admin_logout') }}" class="a-nav-item a-logout-item"><span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10 3H5a2 2 0 00-2 2v14a2 2 0 002 2h5v-2H5V5h5V3zm4.6 4L13.2 8.4 15.8 11H8v2h7.8l-2.6 2.6L14.6 17 20 12l-5.4-5z" fill="currentColor"/></svg></span><span class="a-nav-label">Logout</span></a></div>
+    </aside>
+
+    <main class="a-main">
+      {% if registration %}
+      <header class="a-header"><div><h1>{{ registration['company_name'] }}</h1><p>Company registration request #{{ registration['id'] }}</p></div><a class="a-btn-secondary" href="{{ url_for('admin_company_registrations') }}">Back</a></header>
+      <section class="a-card">
+        <div class="a-card-header"><h2>Company information</h2><span class="a-application-badge a-application-{{ registration['status']|lower }}">{{ registration['status'] }}</span></div>
+        <div class="a-info-grid a-review-info-grid">
+          <div class="a-info-item"><span class="a-info-label">Email</span><span class="a-info-value">{{ registration['company_email'] }}</span></div>
+          <div class="a-info-item"><span class="a-info-label">Phone</span><span class="a-info-value">{{ registration['company_phone'] }}</span></div>
+          <div class="a-info-item"><span class="a-info-label">Website</span><span class="a-info-value">{{ registration['company_website'] or 'Not provided' }}</span></div>
+          <div class="a-info-item"><span class="a-info-label">Industry / Size</span><span class="a-info-value">{{ registration['industry'] }} · {{ registration['company_size'] }}</span></div>
+          <div class="a-info-item"><span class="a-info-label">Location</span><span class="a-info-value">{{ registration['company_location'] }}</span></div>
+          <div class="a-info-item"><span class="a-info-label">Submitted</span><span class="a-info-value">{{ registration['submitted_at'] }}</span></div>
+          <div class="a-info-item a-review-description"><span class="a-info-label">Company Description</span><span class="a-info-value">{{ registration['company_description'] }}</span></div>
+        </div>
+      </section>
+      <section class="a-card">
+        <div class="a-card-header"><h2>Recruiter information</h2></div>
+        <div class="a-info-grid a-review-info-grid">
+          <div class="a-info-item"><span class="a-info-label">Name</span><span class="a-info-value">{{ registration['recruiter_name'] }}</span></div>
+          <div class="a-info-item"><span class="a-info-label">Designation</span><span class="a-info-value">{{ registration['recruiter_designation'] }}</span></div>
+          <div class="a-info-item"><span class="a-info-label">Contact</span><span class="a-info-value">{{ registration['recruiter_contact'] }}</span></div>
+          <div class="a-info-item"><span class="a-info-label">Login Email</span><span class="a-info-value">{{ registration['login_email'] }}</span></div>
+        </div>
+      </section>
+
+      <!-- AI Company Verification & Trust Analysis Section -->
+      <section class="a-card a-trust-card">
+        <div class="a-trust-header">
+          <div>
+            <h2 style="margin:0; font-size:1.25rem; font-weight:700;">Company Trust &amp; AI Verification Report</h2>
+            <p style="margin:4px 0 0 0; font-size:0.85rem; color:#64748b;">
+              AI Research Status: <strong id="researchStatus">{{ verification['status'] if verification else 'Not Started' }}</strong>
+              {% if verification and verification['researched_at'] %} · Last researched: <span id="lastResearched">{{ verification['researched_at'] }}</span>{% endif %}
+            </p>
+          </div>
+          <button class="a-btn-secondary" id="btnResearch" onclick="runResearch()">
+            {% if verification %}Refresh Research{% else %}Run AI Web Research{% endif %}
+          </button>
+        </div>
+
+        {% if verification %}
+        <div class="a-trust-score-hero">
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; color:#64748b; font-weight:600;">Company Trust Score</div>
+            <div class="a-trust-score-number">{{ verification['overall_score'] }} <span style="font-size:1.1rem; color:#64748b; font-weight:400;">/ 100</span></div>
+          </div>
+          <div>
+            {% set lvl = verification['trust_level'] %}
+            {% set badge_cls = 'trust-high' if verification['overall_score'] >= 85 else ('trust-trusted' if verification['overall_score'] >= 70 else ('trust-moderate' if verification['overall_score'] >= 50 else ('trust-low' if verification['overall_score'] >= 30 else 'trust-risk'))) %}
+            <span class="a-trust-level-badge {{ badge_cls }}">{{ lvl }}</span>
+          </div>
+        </div>
+
+        <div class="a-trust-disclaimer">
+          <strong>Decision-Support Disclaimer:</strong> {{ verification['disclaimer'] or 'The Company Trust Score is an AI-assisted evidence analysis and does not guarantee that a company or job is legitimate. Final approval remains with CareerCompass Admin.' }}
+        </div>
+
+        <h3 style="font-size:0.95rem; text-transform:uppercase; color:#475569; margin:16px 0 8px 0;">Parameter Breakdown</h3>
+        <div class="a-param-grid">
+          {% set p = verification['parameter_scores'] or {} %}
+          <div class="a-param-item"><div class="a-param-label">Company Verification</div><div class="a-param-value">{{ p.get('company_verification', 0) }}/100</div></div>
+          <div class="a-param-item"><div class="a-param-label">Website Authenticity</div><div class="a-param-value">{{ p.get('website_authenticity', 0) }}/100</div></div>
+          <div class="a-param-item"><div class="a-param-label">Recruiter Verification</div><div class="a-param-value">{{ p.get('recruiter_verification', 0) }}/100</div></div>
+          <div class="a-param-item"><div class="a-param-label">Profile Completeness</div><div class="a-param-value">{{ p.get('profile_completeness', 0) }}/100</div></div>
+          <div class="a-param-item"><div class="a-param-label">Business History</div><div class="a-param-value">{{ p.get('business_history', 0) }}/100</div></div>
+          <div class="a-param-item"><div class="a-param-label">Certifications</div><div class="a-param-value">{{ p.get('certifications', 0) }}/100</div></div>
+          <div class="a-param-item"><div class="a-param-label">Performance</div><div class="a-param-value">{{ p.get('performance', 0) }}/100</div></div>
+          <div class="a-param-item"><div class="a-param-label">Hiring Signals</div><div class="a-param-value">{{ p.get('hiring_signals', 0) }}/100</div></div>
+          <div class="a-param-item">
+            <div class="a-param-label">Risk Level</div>
+            {% set r_val = p.get('risk_signals', 90) %}
+            <div class="a-param-value">{% if r_val >= 80 %}Low Risk{% elif r_val >= 50 %}Moderate Risk{% else %}High Risk{% endif %}</div>
+          </div>
+        </div>
+
+        <hr class="a-section-divider">
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             Five-Year Company Performance Report
+             ═══════════════════════════════════════════════════════════════ -->
+        <div id="perfSection">
+          <h3 class="a-section-h3">Five-Year Company Performance Report</h3>
+          {% set perf = verification['five_year_performance'] %}
+          {% if perf is mapping %}
+            {# ── New structured format ── #}
+            {% if perf.has_data and perf.years %}
+              {# We have actual year-level data #}
+              <div class="a-perf-table-wrap">
+                <table class="a-perf-table" id="perfTable">
+                  <thead>
+                    <tr>
+                      <th>Year</th>
+                      <th>Revenue</th>
+                      <th>Profit</th>
+                      <th>Growth</th>
+                      <th>Notes</th>
+                      <th>Source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for yr in perf.years %}
+                    <tr>
+                      <td><strong>{{ yr.year or '—' }}</strong></td>
+                      <td>{{ yr.revenue or '—' }}</td>
+                      <td>{{ yr.profit or '—' }}</td>
+                      <td>{{ yr.growth or '—' }}</td>
+                      <td>{{ yr.notes or '' }}</td>
+                      <td>
+                        {% if yr.source_url %}
+                        <a href="{{ yr.source_url }}" target="_blank" rel="noopener noreferrer" class="a-evidence-link">Open Evidence &rarr;</a>
+                        {% else %}
+                        <span style="color:#94a3b8;font-size:0.8rem;">No URL</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top:10px;">
+                {% set trend = perf.overall_trend or 'Insufficient Data' %}
+                <span style="font-size:0.88rem;color:#475569;">Overall Trend: </span>
+                <span class="a-trend-badge {% if trend == 'Increasing' %}trend-up{% elif trend == 'Declining' %}trend-down{% elif trend == 'Stable' %}trend-stable{% else %}trend-unknown{% endif %}">
+                  {{ trend }}
+                </span>
+              </div>
+            {% else %}
+              {# Insufficient data — no fabricated figures #}
+              <div class="a-perf-insufficient">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" style="flex-shrink:0;margin-top:1px;"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                <div>
+                  <strong>No Financial Data Found</strong><br>
+                  {{ perf.note or 'Insufficient public data — financial records are not publicly available for this company.' }}
+                </div>
+              </div>
+              <p class="a-perf-meta">
+                Evaluation window: {{ perf.data_range or 'Last 5 years' }} &nbsp;&middot;&nbsp;
+                Overall Trend: <strong class="trend-text-neutral">{{ perf.overall_trend or 'Insufficient Data' }}</strong>
+              </p>
+            {% endif %}
+          {% elif perf is string and perf %}
+            {# ── Legacy plain-string format (old cached reports) ── #}
+            <div class="a-perf-insufficient">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" style="flex-shrink:0;margin-top:1px;"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+              <div>{{ perf }}</div>
+            </div>
+          {% else %}
+            {# No performance data at all #}
+            <p style="font-size:0.88rem;color:#94a3b8;">Performance data not yet collected. Click <strong>Refresh Research</strong> to run analysis.</p>
+          {% endif %}
+        </div>
+
+        <hr class="a-section-divider">
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             Hiring Trend
+             ═══════════════════════════════════════════════════════════════ -->
+        {% if verification['hiring_patterns'] %}
+        <div id="hiringSection">
+          <h3 class="a-section-h3">Hiring Trend</h3>
+          {% set h = verification['hiring_patterns'] %}
+          <div class="a-hiring-grid">
+
+            {# ── CareerCompass Hiring History ── #}
+            <div class="a-hiring-block" id="ccHiringBlock">
+              <p class="a-hiring-subtitle">CareerCompass Hiring History</p>
+              <div class="a-hiring-stat-row">
+                <span class="a-hiring-number" id="ccJobCount">{{ h.get('careercompass_jobs_count', 0) }}</span>
+                <span class="a-hiring-label">jobs posted on CareerCompass</span>
+              </div>
+              {% set cc_years = h.get('careercompass_years', {}) %}
+              {% if cc_years %}
+                {# Bar chart — width proportional to max count in set #}
+                {% set max_cc = namespace(val=1) %}
+                {% for yr, cnt in cc_years.items() %}
+                  {% if cnt > max_cc.val %}{% set max_cc.val = cnt %}{% endif %}
+                {% endfor %}
+                <div class="a-bar-chart" id="ccBarChart">
+                  {% for yr, cnt in cc_years.items()|sort %}
+                  {% set w_raw = (cnt / max_cc.val * 92)|int %}
+                  {% set w_pct = 4 if w_raw < 4 else (92 if w_raw > 92 else w_raw) %}
+                  <div class="a-bar-row">
+                    <span class="a-bar-year">{{ yr }}</span>
+                    <div class="a-bar-outer">
+                      <div class="a-bar-inner" style="width: {{ w_pct }}%"></div>
+                    </div>
+                    <span class="a-bar-count">{{ cnt }}</span>
+                  </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <p class="a-hiring-note">{{ h.get('careercompass_hiring_history', 'No internal job postings yet') }}</p>
+              {% endif %}
+            </div>
+
+            {# ── Public Hiring Signals ── #}
+            <div class="a-hiring-block" id="publicHiringBlock">
+              <p class="a-hiring-subtitle">Public Hiring Signals</p>
+              {% set pub_years = h.get('public_years', {}) %}
+              {% if pub_years %}
+                {# Bar chart for public signals #}
+                {% set max_pub = namespace(val=1) %}
+                {% for yr, cnt in pub_years.items() %}
+                  {% if cnt > max_pub.val %}{% set max_pub.val = cnt %}{% endif %}
+                {% endfor %}
+                <div class="a-bar-chart" id="pubBarChart">
+                  {% for yr, cnt in pub_years.items()|sort %}
+                  {% set w_pub_raw = (cnt / max_pub.val * 92)|int %}
+                  {% set w_pub_pct = 4 if w_pub_raw < 4 else (92 if w_pub_raw > 92 else w_pub_raw) %}
+                  <div class="a-bar-row">
+                    <span class="a-bar-year">{{ yr }}</span>
+                    <div class="a-bar-outer">
+                      <div class="a-bar-inner" style="background:linear-gradient(90deg,#7c3aed,#a78bfa); width: {{ w_pub_pct }}%"></div>
+                    </div>
+                    <span class="a-bar-count">{{ cnt }}</span>
+                  </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <p class="a-hiring-note">{{ h.get('public_hiring_signals', 'Insufficient public data') }}</p>
+              {% endif %}
+
+              {# Breakdown chips for entry/experienced/internship when available #}
+              {% set entry = h.get('entry_level_hiring') %}
+              {% set exp   = h.get('experienced_hiring') %}
+              {% set intern = h.get('internship_hiring') %}
+              {% set curr   = h.get('current_openings') %}
+              {% if (entry and entry != 'Insufficient public data') or (exp and exp != 'Insufficient public data') or (intern and intern != 'Insufficient public data') or (curr and curr != 'Insufficient public data') %}
+              <div class="a-hiring-chips" id="hiringChips">
+                {% if entry and entry != 'Insufficient public data' %}<span class="a-hiring-chip"><span class="chip-label">Entry Level</span>{{ entry }}</span>{% endif %}
+                {% if exp   and exp   != 'Insufficient public data' %}<span class="a-hiring-chip"><span class="chip-label">Experienced</span>{{ exp }}</span>{% endif %}
+                {% if intern and intern != 'Insufficient public data' %}<span class="a-hiring-chip"><span class="chip-label">Internships</span>{{ intern }}</span>{% endif %}
+                {% if curr  and curr  != 'Insufficient public data' %}<span class="a-hiring-chip"><span class="chip-label">Open Roles</span>{{ curr }}</span>{% endif %}
+              </div>
+              {% else %}
+              <p class="a-hiring-note" style="margin-top:8px;">Hiring breakdown data not available from public sources.</p>
+              {% endif %}
+
+              {# Public trend indicator #}
+              {% set pub_trend = h.get('public_trend', 'Insufficient Data') %}
+              <div class="a-trend-row">
+                Public Trend:
+                <strong class="{% if pub_trend == 'Increasing' %}trend-text-up{% elif pub_trend == 'Declining' %}trend-text-down{% else %}trend-text-neutral{% endif %}">
+                  {{ pub_trend }}
+                </strong>
+              </div>
+            </div>
+
+          </div>{# /.a-hiring-grid #}
+        </div>{# /#hiringSection #}
+        {% endif %}
+
+        {% if verification['warnings'] %}
+        <div class="a-warning-box">
+          <strong>Warnings &amp; Signals to Review:</strong>
+          <ul>
+            {% for w in verification['warnings'] %}
+            <li>{{ w }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <h3 style="font-size:0.95rem; text-transform:uppercase; color:#475569; margin:20px 0 8px 0;">Collected Evidence &amp; Sources</h3>
+        <div class="a-evidence-list">
+          {% for ev in verification['evidence'] %}
+          <div class="a-evidence-item">
+            <div>
+              <div class="a-evidence-claim">{{ ev['claim'] }}: <span style="font-weight:400; color:#334155;">{{ ev['value'] }}</span></div>
+              <div class="a-evidence-source">Source: {{ ev['source_title'] or 'Public Web' }} · Status: <strong>{{ ev['verification_status'] }}</strong></div>
+            </div>
+            {% if ev['source_url'] %}
+            <a href="{{ ev['source_url'] }}" target="_blank" rel="noopener noreferrer" class="a-evidence-link">Open Evidence &rarr;</a>
+            {% else %}
+            <span style="font-size:0.8rem; color:#94a3b8;">No direct URL</span>
+            {% endif %}
+          </div>
+          {% else %}
+          <p style="font-size:0.88rem; color:#64748b;">No evidence items recorded.</p>
+          {% endfor %}
+        </div>
+
+        {% else %}
+        <p style="font-size:0.9rem; color:#64748b; margin-top:12px;">AI web research has not been performed for this company yet. Click <strong>Run AI Web Research</strong> above to initiate research.</p>
+        {% endif %}
+      </section>
+
+      <section class="a-card">
+        {% if registration['status'] == 'Pending' %}
+        <label class="a-info-label" for="remarks">Review remarks <span class="a-required-note">A rejection reason is required to reject.</span></label>
+        <textarea class="a-review-remarks" id="remarks" rows="3"></textarea>
+        <div class="a-modal-actions"><button class="a-btn-secondary" onclick="review('reject')">Reject &amp; Save Reason</button><button class="a-btn-primary" onclick="review('approve')">Approve Company</button></div>
+        {% elif registration['status'] == 'Rejected' %}
+        <div class="a-card-header"><h2>Saved rejection reason</h2></div>
+        <label class="a-info-label" for="remarks">Reason provided to retain for future feedback</label>
+        <textarea class="a-review-remarks" id="remarks" rows="3">{{ registration['rejection_reason'] }}</textarea>
+        <div class="a-modal-actions"><button class="a-btn-primary" onclick="saveRejectionReason()">Save Updated Reason</button></div>
+        <p>Rejected {{ registration['reviewed_at'] }} by {{ registration['reviewed_by_username'] or 'Admin' }}.</p>
+        {% else %}
+        <div class="a-card-header"><h2>Review remarks</h2></div>
+        <p>{{ registration['admin_remarks'] or 'No remarks provided.' }}</p>
+        <p>Approved {{ registration['reviewed_at'] }} by {{ registration['reviewed_by_username'] or 'Admin' }}.</p>
+        {% endif %}
+        <p class="a-error-msg" id="reviewMessage" role="alert"></p>
+      </section>
+      {% else %}<header class="a-header"><div><h1>Registration request not found</h1></div><a class="a-btn-secondary" href="{{ url_for('admin_company_registrations') }}">Back</a></header>{% endif %}
+    </main>
+  </div>
+  {% if registration %}
+  <script>
+    async function review(action) {
+      const remarks = document.getElementById('remarks').value.trim();
+      const message = document.getElementById('reviewMessage');
+      if (action === 'reject' && !remarks) {
+        message.textContent = 'A rejection reason is required.';
+        document.getElementById('remarks').focus();
+        return;
+      }
+      const response = await fetch('/api/admin/company-registrations/{{ registration['id'] }}/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ remarks }) });
+      const data = await response.json();
+      message.textContent = data.message || 'Unable to review request.';
+      if (data.success) setTimeout(() => { location.href = '{{ url_for('admin_company_registrations') }}'; }, 500);
+    }
+
+    async function saveRejectionReason() {
+      const remarks = document.getElementById('remarks').value.trim();
+      const message = document.getElementById('reviewMessage');
+      if (!remarks) {
+        message.textContent = 'A rejection reason is required.';
+        document.getElementById('remarks').focus();
+        return;
+      }
+      const response = await fetch('/api/admin/company-registrations/{{ registration['id'] }}/rejection-reason', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ remarks }) });
+      const data = await response.json();
+      message.textContent = data.message || 'The rejection reason could not be saved.';
+    }
+
+    async function runResearch() {
+      const btn = document.getElementById('btnResearch');
+      const statusEl = document.getElementById('researchStatus');
+      btn.disabled = true;
+      btn.textContent = 'Researching...';
+      if (statusEl) statusEl.textContent = 'Researching';
+
+      try {
+        const response = await fetch('/api/admin/company-registrations/{{ registration['id'] }}/research', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh: true })
+        });
+        const data = await response.json();
+        if (data.success) {
+          location.reload();
+        } else {
+          alert(data.message || 'Company research could not be completed.');
+          btn.disabled = false;
+          btn.textContent = 'Retry Research';
+          if (statusEl) statusEl.textContent = 'Failed';
+        }
+      } catch (err) {
+        alert('An error occurred while connecting to the research service.');
+        btn.disabled = false;
+        btn.textContent = 'Retry Research';
+        if (statusEl) statusEl.textContent = 'Failed';
+      }
+    }
+  </script>
+  {% endif %}
+</body>
+</html>

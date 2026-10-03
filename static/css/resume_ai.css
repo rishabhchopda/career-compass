@@ -1,0 +1,331 @@
+/* ==========================================================
+   CareerCompass — Resume AI Module Stylesheet (Matching Screenshot 1)
+   ========================================================== */
+
+.resume-ai-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+@media (max-width: 1024px) {
+  .resume-ai-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- LEFT COLUMN CARDS ---------- */
+.rai-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Overall Score Card */
+.rai-score-card {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.rai-score-ring-wrap {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 16px auto;
+}
+
+.rai-score-ring-wrap svg {
+  width: 140px;
+  height: 140px;
+  transform: rotate(-90deg);
+}
+
+.rai-score-ring-bg {
+  fill: none;
+  stroke: #F3F4F6;
+  stroke-width: 10;
+}
+
+.rai-score-ring-fill {
+  fill: none;
+  stroke: #10B981;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 800ms ease-out;
+}
+
+.rai-score-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 38px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}
+
+.rai-score-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.rai-score-subtext {
+  font-size: 13.5px;
+  color: #6B7280;
+}
+
+/* Metrics Card */
+.rai-metrics-card {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rai-metric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rai-metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rai-metric-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.rai-metric-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.rai-metric-track {
+  width: 100%;
+  height: 8px;
+  background: #F3F4F6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rai-metric-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 600ms ease-out;
+}
+
+.rai-metric-fill.emerald { background: #10B981; }
+.rai-metric-fill.amber { background: #F59E0B; }
+.rai-metric-fill.coral { background: #EF4444; }
+
+/* ---------- RIGHT COLUMN SUGGESTIONS ---------- */
+.rai-suggestions-container {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.rai-suggestions-header {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 20px;
+}
+
+.rai-suggestion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rai-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: transform 150ms ease;
+}
+
+.rai-card:hover {
+  transform: translateY(-1px);
+}
+
+.rai-card-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.rai-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rai-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rai-card-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* Card Themes Matching Screenshot 1 */
+/* Critical Alert Red */
+.rai-card.critical {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+}
+.rai-card.critical .rai-card-icon {
+  background: #FEE2E2;
+  color: #EF4444;
+  border: 1px solid #FCA5A5;
+}
+.rai-card.critical .rai-card-title { color: #991B1B; }
+.rai-card.critical .rai-card-desc { color: #7F1D1D; }
+
+/* Light Critical Pink */
+.rai-card.critical_light {
+  background: #FFF5F5;
+  border-color: #FECDD3;
+}
+.rai-card.critical_light .rai-card-icon {
+  background: #FFE4E6;
+  color: #E11D48;
+  border: 1px solid #FDA4AF;
+}
+.rai-card.critical_light .rai-card-title { color: #9F1239; }
+.rai-card.critical_light .rai-card-desc { color: #BE123C; }
+
+/* Warning Amber */
+.rai-card.warning {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+.rai-card.warning .rai-card-icon {
+  background: #FEF3C7;
+  color: #D97706;
+  border: 1px solid #FCD34D;
+}
+.rai-card.warning .rai-card-title { color: #92400E; }
+.rai-card.warning .rai-card-desc { color: #B45309; }
+
+/* Improvement Light Yellow */
+.rai-card.improvement {
+  background: #FEFCE8;
+  border-color: #FEF08A;
+}
+.rai-card.improvement .rai-card-icon {
+  background: #FEF9C3;
+  color: #CA8A04;
+  border: 1px solid #FDE047;
+}
+.rai-card.improvement .rai-card-title { color: #854D0E; }
+.rai-card.improvement .rai-card-desc { color: #A16207; }
+
+/* Positive Green */
+.rai-card.positive {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+}
+.rai-card.positive .rai-card-icon {
+  background: #D1FAE5;
+  color: #059669;
+  border: 1px solid #6EE7B7;
+}
+.rai-card.positive .rai-card-title { color: #065F46; }
+.rai-card.positive .rai-card-desc { color: #047857; }
+
+/* Positive Light Green */
+.rai-card.positive_light {
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+}
+.rai-card.positive_light .rai-card-icon {
+  background: #DCFCE7;
+  color: #16A34A;
+  border: 1px solid #86EFAC;
+}
+.rai-card.positive_light .rai-card-title { color: #166534; }
+.rai-card.positive_light .rai-card-desc { color: #15803D; }
+
+/* No Resume Empty State */
+.rai-empty-card {
+  background: #ffffff;
+  border: 1px dashed #A7F3D0;
+  border-radius: 16px;
+  padding: 60px 40px;
+  text-align: center;
+  margin-top: 24px;
+}
+.rai-empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ECFDF5;
+  color: #10B981;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.rai-empty-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+}
+.rai-empty-desc {
+  font-size: 14.5px;
+  color: #6B7280;
+  margin-bottom: 24px;
+}
+.rai-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #10B981;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.rai-upload-btn:hover {
+  background: #059669;
+}

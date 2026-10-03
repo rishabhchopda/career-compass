@@ -1,0 +1,119 @@
+/* ============================================================
+   CareerCompass -- Saved Jobs Module
+   Supplemental stylesheet alongside dashboard.css
+   ============================================================ */
+
+.sj-browse-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; font-size: 13.5px; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: filter var(--transition), transform var(--transition);
+}
+.sj-browse-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+.sj-count { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; }
+
+.sj-list { display: flex; flex-direction: column; gap: 16px; }
+
+.sj-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: sj-fadein 0.28s ease both;
+}
+@keyframes sj-fadein {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.sj-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.sj-card.sj-removing {
+  animation: sj-fadeout 0.32s ease forwards;
+  pointer-events: none;
+}
+@keyframes sj-fadeout {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(40px) scale(0.97); }
+}
+
+.sj-card-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px; margin-bottom: 14px;
+}
+.sj-card-title-group { display: flex; gap: 14px; min-width: 0; }
+
+.sj-logo {
+  width: 46px; height: 46px; min-width: 46px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; font-family: 'Google Sans', sans-serif;
+  font-weight: 700; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.sj-title {
+  font-family: 'Google Sans', sans-serif; font-size: 16px;
+  font-weight: 700; color: var(--text-main); margin: 0 0 3px;
+}
+.sj-company { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+
+.sj-card-top-right {
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 6px; flex-shrink: 0;
+}
+.sj-saved-date { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+.sj-meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.sj-chip {
+  font-size: 12px; font-weight: 600; color: var(--text-main);
+  background: #F1F5F9; border: 1px solid var(--border);
+  padding: 5px 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.sj-chip.sj-type {
+  color: var(--primary-dark); background: rgba(16,185,129,.10);
+  border-color: transparent;
+}
+
+.sj-skills { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; line-height: 1.5; }
+.sj-skills strong { color: var(--text-main); font-weight: 600; }
+
+.sj-card-bottom {
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+}
+.sj-view-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 20px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; font-size: 13px; font-weight: 700;
+  text-decoration: none; transition: filter var(--transition);
+}
+.sj-view-btn:hover { filter: brightness(1.06); }
+.sj-remove-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 16px; border-radius: var(--radius-sm);
+  border: 1.5px solid #E2E8F0; background: #fff; color: #64748B;
+  font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+.sj-remove-btn:hover { border-color: #F87171; color: #EF4444; background: #FFF5F5; }
+
+/* Empty state */
+.sj-empty-state { text-align: center; padding: 80px 24px; color: var(--text-muted); }
+.sj-empty-icon {
+  width: 72px; height: 72px; margin: 0 auto 20px;
+  border-radius: 50%; background: #F1F5F9; color: #94A3B8;
+  display: flex; align-items: center; justify-content: center;
+}
+.sj-empty-icon svg { width: 32px; height: 32px; }
+.sj-empty-state h2 {
+  font-family: 'Google Sans', sans-serif; font-size: 20px;
+  font-weight: 700; color: var(--text-main); margin: 0 0 10px;
+}
+.sj-empty-state p { font-size: 14.5px; max-width: 420px; margin: 0 auto 20px; line-height: 1.6; }
+
+@media (max-width: 700px) {
+  .sj-card-top { flex-direction: column; }
+  .sj-card-bottom { flex-direction: column; }
+  .sj-view-btn, .sj-remove-btn { width: 100%; justify-content: center; }
+}

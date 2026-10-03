@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass — Applicants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/recruiter.css') }}" />
+</head>
+<body>
+
+  <div class="r-shell">
+
+    <!-- ============= SIDEBAR ============= -->
+    <aside class="r-sidebar">
+      <div>
+        <div class="r-brand">
+          <div class="r-brand-logo">🧭</div>
+          <div class="r-brand-text">
+            <span class="r-brand-name">CareerCompass</span>
+            <span class="r-brand-tagline">Recruiter Portal</span>
+          </div>
+        </div>
+
+        <nav class="r-nav-list">
+          <a href="{{ url_for('recruiter_dashboard') }}" class="r-nav-item">
+            <span class="r-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg></span>
+            <span class="r-nav-label">Dashboard</span>
+          </a>
+          <a href="{{ url_for('post_job_page') }}" class="r-nav-item">
+            <span class="r-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="r-nav-label">Post Job</span>
+          </a>
+          <a href="{{ url_for('manage_jobs_page') }}" class="r-nav-item">
+            <span class="r-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2h4a1 1 0 011 1v3H4V7a1 1 0 011-1h4zM4 12h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7z" fill="currentColor"/></svg></span>
+            <span class="r-nav-label">Manage Jobs</span>
+          </a>
+          <a href="{{ url_for('applicants_page') }}" class="r-nav-item active">
+            <span class="r-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="r-nav-label">Applicants</span>
+          </a>
+          <a href="{{ url_for('recruiter_company_profile') }}" class="r-nav-item">
+            <span class="r-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6M9 11h.01M15 11h.01M9 15h.01M15 15h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="r-nav-label">Company Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="r-sidebar-bottom">
+        <a href="{{ url_for('recruiter_logout') }}" class="r-nav-item r-logout-item">
+          <span class="r-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10 3H5a2 2 0 00-2 2v14a2 2 0 002 2h5v-2H5V5h5V3zm4.6 4L13.2 8.4 15.8 11H8v2h7.8l-2.6 2.6L14.6 17 20 12l-5.4-5z" fill="currentColor"/></svg></span>
+          <span class="r-nav-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============= MAIN CONTENT ============= -->
+    <main class="r-main">
+
+      <header class="r-header">
+        <div>
+          <h1>Applicants</h1>
+          <p>Review and manage candidates across all your job postings.</p>
+        </div>
+      </header>
+
+      <div class="r-card">
+        {% if applications %}
+        <div class="r-table-wrap">
+          <table class="r-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Applied Job</th>
+                <th>Applied Date</th>
+                <th>Resume</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applicantsTableBody">
+              {% for app in applications %}
+              <tr data-application-id="{{ app['id'] }}">
+                <td class="r-cell-title">{{ app['student_name'] }}</td>
+                <td>{{ app['student_email'] }}</td>
+                <td>{{ app['job_title'] }}</td>
+                <td>{{ app['applied_at'] }}</td>
+                <td>
+                  {% if app['current_resume_available'] %}
+                  <a href="{{ url_for('view_application_resume', application_id=app['id']) }}" class="r-view-all" target="_blank" rel="noopener">View Resume</a>
+                  <a href="{{ url_for('download_application_resume', application_id=app['id']) }}" class="r-view-all">Download</a>
+                  {% else %}Resume not available{% endif %}
+                </td>
+                <td><span class="r-status-cell r-badge r-badge-{{ app['status']|lower }}">{{ app['status'] }}</span></td>
+                <td>
+                  <div class="r-table-actions">
+                    <button type="button" class="r-btn-icon view-applicant-btn"
+                      data-name="{{ app['student_name'] }}"
+                      data-email="{{ app['student_email'] }}"
+                      data-job="{{ app['job_title'] }}"
+                      data-phone="{{ app['student_phone'] }}"
+                      data-status="{{ app['status'] }}">View</button>
+                    {% if app['status'] not in ['Offer', 'Rejected'] %}
+                    <select class="r-status-select" aria-label="New status for {{ app['student_name'] }}">
+                      <option value="">Update status…</option>
+                      {% if app['status'] == 'Applied' %}<option value="Shortlisted">Shortlisted</option>{% endif %}
+                      {% if app['status'] == 'Shortlisted' %}<option value="OA">OA</option><option value="Interview">Interview</option><option value="Offer">Offer</option>{% endif %}
+                      {% if app['status'] == 'OA' %}<option value="Interview">Interview</option><option value="Offer">Offer</option>{% endif %}
+                      {% if app['status'] == 'Interview' %}<option value="Offer">Offer</option>{% endif %}
+                      <option value="Rejected">Reject</option>
+                    </select>
+                    <button type="button" class="r-btn-icon update-status-btn" data-application-id="{{ app['id'] }}">Update</button>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="r-empty-state">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <p>No applicants yet. Post a job to start receiving applications.</p>
+        </div>
+        {% endif %}
+      </div>
+
+    </main>
+  </div>
+
+  <!-- View Applicant Modal -->
+  <div class="r-modal-overlay" id="viewApplicantModalOverlay">
+    <div class="r-modal-card" style="max-width:440px;">
+      <div class="r-modal-header">
+        <h3>Applicant Details</h3>
+        <button type="button" class="r-modal-close" id="closeViewModalBtn">&times;</button>
+      </div>
+
+      <div class="r-detail-row">
+        <span class="r-detail-label">Name</span>
+        <span class="r-detail-value" id="viewName"></span>
+      </div>
+      <div class="r-detail-row">
+        <span class="r-detail-label">Email</span>
+        <span class="r-detail-value" id="viewEmail"></span>
+      </div>
+      <div class="r-detail-row">
+        <span class="r-detail-label">Applied For</span>
+        <span class="r-detail-value" id="viewJob"></span>
+      </div>
+      <div class="r-detail-row">
+        <span class="r-detail-label">Phone</span>
+        <span class="r-detail-value" id="viewPhone"></span>
+      </div>
+      <div class="r-detail-row">
+        <span class="r-detail-label">Resume</span>
+        <span class="r-detail-value">
+          <span class="r-detail-value">Use the View Resume or Download link in the applicant table.</span>
+        </span>
+      </div>
+      <div class="r-detail-row">
+        <span class="r-detail-label">Status</span>
+        <span class="r-detail-value" id="viewStatus"></span>
+      </div>
+
+      <div class="r-modal-actions">
+        <button type="button" class="r-btn-secondary" id="closeViewModalBtn2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rejection Remark Modal -->
+  <div class="r-modal-overlay" id="rejectApplicantModalOverlay">
+    <div class="r-modal-card" style="max-width:480px;">
+      <div class="r-modal-header">
+        <h3>Reject Application</h3>
+        <button type="button" class="r-modal-close" id="closeRejectModalBtn">&times;</button>
+      </div>
+
+      <p style="font-size:13px; color:#64748B; margin:0 0 14px; line-height:1.5;">
+        Please provide a reason for rejecting this application. This feedback will be visible to the student to help them improve.
+      </p>
+
+      <div style="margin-bottom:16px;">
+        <label for="rejectionRemarkInput" style="display:block; font-size:13px; font-weight:500; margin-bottom:6px;">Reason for Rejection (Mandatory)</label>
+        <textarea id="rejectionRemarkInput" rows="4" style="width:100%; padding:10px; border:1px solid #CBD5E1; border-radius:6px; font-family:inherit; font-size:13px; box-sizing:border-box;" placeholder="e.g. We selected another candidate with stronger relevant project experience."></textarea>
+        <div id="rejectionRemarkError" style="color:#DC2626; font-size:12px; margin-top:4px; display:none;">A valid reason for rejecting this application is required.</div>
+      </div>
+
+      <div class="r-modal-actions" style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="r-btn-secondary" id="cancelRejectBtn">Cancel</button>
+        <button type="button" class="r-btn-primary" id="confirmRejectBtn" style="background:#EF4444; border-color:#EF4444; color:#fff;">Reject Application</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="r-toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/recruiter.js') }}"></script>
+</body>
+</html>

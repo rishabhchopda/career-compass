@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass — Admin Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body>
+  <div class="a-login-shell">
+    <div class="a-login-card">
+      <div class="a-login-brand">
+        <div class="a-brand-logo">🧭</div>
+        <div class="a-brand-text"><span class="a-brand-name" style="color:var(--a-text-main);">CareerCompass</span><span class="a-brand-tagline" style="color:var(--a-text-muted);">Admin Portal</span></div>
+      </div>
+      <div class="a-login-header"><h2>Admin Sign In</h2><p>Manage students, recruiters, and job listings</p></div>
+      <form id="adminLoginForm" novalidate>
+        <div class="a-field-group"><label for="username">Username</label><input type="text" id="username" placeholder="Enter your username" autocomplete="username" /><span class="a-error-msg" id="err-username"></span></div>
+        <div class="a-field-group">
+          <div class="a-label-row"><label for="password">Password</label><button type="button" class="a-forgot-link" id="forgotPasswordBtn">Forgot password?</button></div>
+          <div class="a-password-wrap"><input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" /><button type="button" class="a-toggle-pw" id="togglePw" aria-label="Show password">👁</button></div>
+          <span class="a-error-msg" id="err-password"></span>
+        </div>
+        <label class="a-checkbox-wrap"><input type="checkbox" id="rememberMe" /><span>Remember me</span></label>
+        <span class="a-error-msg" id="err-general" style="text-align:center; display:block; margin-bottom:8px;"></span>
+        <button type="submit" class="a-btn-primary" id="submitBtn" style="width:100%; justify-content:center;"><span class="a-btn-text">Sign In</span><span class="a-btn-spinner"></span></button>
+      </form>
+      <p class="a-login-footer">CareerCompass Admin Portal</p>
+    </div>
+  </div>
+  <div class="a-modal-overlay" id="forgotModalOverlay">
+    <div class="a-modal-card" style="max-width:380px;"><div class="a-modal-header"><h3>Reset your password</h3><button type="button" class="a-modal-close" id="closeModalBtn">&times;</button></div><p style="color:var(--a-text-muted); font-size:13.5px; margin:0 0 18px;">Enter your admin username and we'll send a reset link to the associated email.</p><div class="a-field-group"><label for="resetUsername">Username</label><input type="text" id="resetUsername" placeholder="Enter your username" /></div><div class="a-modal-actions"><button type="button" class="a-btn-secondary" id="cancelResetBtn">Cancel</button><button type="button" class="a-btn-primary" id="sendResetBtn">Send Reset Link</button></div></div>
+  </div>
+  <div class="a-toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

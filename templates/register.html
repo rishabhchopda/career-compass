@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass — Student Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
+</head>
+<body>
+
+  <div class="page-shell">
+
+    <!-- ============= LEFT SIDEBAR (Brand Panel) ============= -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <div class="brand">
+          <div class="brand-logo">🧭</div>
+          <span class="brand-name">CareerCompass</span>
+        </div>
+
+        <h1 class="sidebar-heading">Find your path.<br>Build your future.</h1>
+        <p class="sidebar-subtext">
+          AI-powered career guidance that matches your skills and goals
+          with the right opportunities.
+        </p>
+
+        <ul class="sidebar-features">
+          <li><span class="feature-icon">✓</span> Personalized career recommendations</li>
+          <li><span class="feature-icon">✓</span> Skill-gap analysis powered by AI</li>
+          <li><span class="feature-icon">✓</span> Curated internships & job matches</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">© 2026 CareerCompass. All rights reserved.</div>
+    </aside>
+
+    <!-- ============= RIGHT PANEL (Registration Form) ============= -->
+    <main class="form-panel">
+      <div class="form-card">
+
+        <div class="form-card-header">
+          <h2>Create your account</h2>
+          <p>Step <span id="stepIndicatorText">1</span> of 3</p>
+        </div>
+
+        <!-- Stepper -->
+        <div class="stepper" id="stepper">
+          <div class="step active" data-step="1">
+            <div class="step-circle">1</div>
+            <span class="step-label">Basic Info</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" data-step="2">
+            <div class="step-circle">2</div>
+            <span class="step-label">Career Goals</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" data-step="3">
+            <div class="step-circle">3</div>
+            <span class="step-label">Skills</span>
+          </div>
+        </div>
+
+        <form id="registerForm" novalidate>
+
+          <!-- ================= STEP 1: BASIC INFORMATION ================= -->
+          <section class="form-step active" data-step="1">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="first_name" placeholder="Aarav" autocomplete="given-name" />
+                <span class="error-msg" id="err-firstName"></span>
+              </div>
+              <div class="field-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="last_name" placeholder="Shah" autocomplete="family-name" />
+                <span class="error-msg" id="err-lastName"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+              <span class="error-msg" id="err-email"></span>
+              <span class="hint-msg" id="hint-email"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" placeholder="Minimum 8 characters" autocomplete="new-password" />
+                <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">👁</button>
+              </div>
+              <div class="password-strength" id="pwStrength">
+                <div class="pw-bar"><span></span><span></span><span></span></div>
+                <span class="pw-strength-label" id="pwStrengthLabel"></span>
+              </div>
+              <span class="error-msg" id="err-password"></span>
+            </div>
+
+            <div class="step-actions">
+              <button type="button" class="btn-primary" id="toStep2">Continue</button>
+            </div>
+          </section>
+
+          <!-- ================= STEP 2: CAREER GOALS ================= -->
+          <section class="form-step" data-step="2">
+            <div class="field-group">
+              <label>Career Type</label>
+              <div class="choice-grid" id="careerTypeGrid">
+                <button type="button" class="choice-chip" data-value="Student">🎓 Student</button>
+                <button type="button" class="choice-chip" data-value="Fresh Graduate">🌱 Fresh Graduate</button>
+                <button type="button" class="choice-chip" data-value="Working Professional">💼 Working Professional</button>
+                <button type="button" class="choice-chip" data-value="Career Switcher">🔄 Career Switcher</button>
+              </div>
+              <span class="error-msg" id="err-careerType"></span>
+            </div>
+
+            <div class="field-group">
+              <label>Looking For</label>
+              <div class="choice-grid" id="jobPrefGrid">
+                <button type="button" class="choice-chip" data-value="Internship">Internship</button>
+                <button type="button" class="choice-chip" data-value="Full-Time Job">Full-Time Job</button>
+                <button type="button" class="choice-chip" data-value="Both">Both</button>
+                <button type="button" class="choice-chip" data-value="Remote">Remote</button>
+              </div>
+              <span class="error-msg" id="err-jobPref"></span>
+            </div>
+
+            <div class="step-actions split">
+              <button type="button" class="btn-secondary" id="toStep1">Back</button>
+              <button type="button" class="btn-primary" id="toStep3">Continue</button>
+            </div>
+          </section>
+
+          <!-- ================= STEP 3: SKILLS ================= -->
+          <section class="form-step" data-step="3">
+            <div class="field-group">
+              <label>Skills <span class="label-sub">(select all that apply)</span></label>
+              <div class="skill-grid" id="skillGrid">
+                <button type="button" class="skill-chip" data-value="Python">Python</button>
+                <button type="button" class="skill-chip" data-value="Java">Java</button>
+                <button type="button" class="skill-chip" data-value="JavaScript">JavaScript</button>
+                <button type="button" class="skill-chip" data-value="React">React</button>
+                <button type="button" class="skill-chip" data-value="NodeJS">NodeJS</button>
+                <button type="button" class="skill-chip" data-value="SQL">SQL</button>
+                <button type="button" class="skill-chip" data-value="AWS">AWS</button>
+                <button type="button" class="skill-chip" data-value="Docker">Docker</button>
+                <button type="button" class="skill-chip" data-value="Flutter">Flutter</button>
+                <button type="button" class="skill-chip" data-value="ML/AI">ML/AI</button>
+              </div>
+              <span class="error-msg" id="err-skills"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="targetRole">Target Role</label>
+              <input type="text" id="targetRole" name="target_role" placeholder="e.g. Software Engineer" />
+              <span class="error-msg" id="err-targetRole"></span>
+            </div>
+
+            <div class="step-actions split">
+              <button type="button" class="btn-secondary" id="toStep2b">Back</button>
+              <button type="submit" class="btn-primary" id="submitBtn">
+                <span class="btn-text">Create Account</span>
+                <span class="btn-spinner" id="btnSpinner"></span>
+              </button>
+            </div>
+          </section>
+
+        </form>
+
+        <p class="login-redirect">
+          Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

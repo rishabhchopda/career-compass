@@ -1,0 +1,622 @@
+/* ==========================================================
+   CareerCompass — Student Rejection Feedback Module
+   Supplemental stylesheet: loaded alongside dashboard.css.
+   ========================================================== */
+
+:root {
+  --rf-danger-bg: #FEF2F2;
+  --rf-danger-border: #FECACA;
+  --rf-danger-text: #991B1B;
+  --rf-danger-accent: #EF4444;
+  --rf-success-bg: #ECFDF5;
+  --rf-success-border: #A7F3D0;
+  --rf-success-text: #065F46;
+  --rf-success-accent: #10B981;
+  --rf-info-bg: #EFF6FF;
+  --rf-info-border: #BFDBFE;
+  --rf-info-text: #1E40AF;
+  --rf-info-accent: #3B82F6;
+  --rf-warning-bg: #FFFBEB;
+  --rf-warning-border: #FDE68A;
+  --rf-warning-text: #92400E;
+}
+
+.rf-container {
+  max-width: 920px;
+  margin: 0 auto 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header & Navigation */
+.rf-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rf-header-title h1 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 4px;
+}
+
+.rf-header-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.rf-company-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #334155;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.rf-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.rf-back-btn:hover {
+  background: var(--bg-hover, #F8FAFC);
+  border-color: #CBD5E1;
+  color: var(--primary);
+  transform: translateX(-2px);
+}
+
+/* Base Card Style */
+.rf-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+.rf-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Recruiter Feedback Hero Section */
+.rf-recruiter-card {
+  background: linear-gradient(135deg, #FEF2F2 0%, #FFF5F5 100%);
+  border: 1px solid var(--rf-danger-border);
+  border-left: 5px solid var(--rf-danger-accent);
+  position: relative;
+  overflow: hidden;
+}
+
+.rf-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.rf-section-badge.danger {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.rf-section-badge.info {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.rf-section-badge.success {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.rf-quote-box {
+  position: relative;
+  z-index: 1;
+  padding: 18px 20px;
+  background: #FFFFFF;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.05);
+}
+
+.rf-quote-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #7F1D1D;
+  font-weight: 500;
+  font-style: italic;
+  margin: 0;
+}
+
+.rf-quote-icon {
+  font-size: 24px;
+  margin-right: 8px;
+  vertical-align: sub;
+  color: var(--rf-danger-accent);
+  opacity: 0.6;
+}
+
+/* Section Titles */
+.rf-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rf-card-header h2 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.rf-card-header .rf-header-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.rf-header-icon.emerald { background: #ECFDF5; color: #059669; }
+.rf-header-icon.blue { background: #EFF6FF; color: #2563EB; }
+.rf-header-icon.amber { background: #FFFBEB; color: #D97706; }
+
+/* Match Summary Hero Widget */
+.rf-match-hero {
+  background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.rf-match-hero-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.rf-match-hero-score {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rf-score-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ECFDF5;
+  border: 3px solid #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #047857;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
+  flex-shrink: 0;
+}
+
+.rf-score-info h3 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 4px;
+}
+
+.rf-score-info p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 340px;
+}
+
+/* Component Score Bars */
+.rf-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.rf-comp-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.rf-comp-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.rf-comp-val {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.rf-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.rf-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #10B981;
+  transition: width 0.6s ease;
+}
+
+.rf-progress-fill.amber { background: #F59E0B; }
+.rf-progress-fill.red { background: #EF4444; }
+
+/* 2-Column Skills Fit Section */
+.rf-skills-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.rf-skills-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.rf-skills-card.matched {
+  border-left: 4px solid var(--rf-success-accent);
+}
+
+.rf-skills-card.missing {
+  border-left: 4px solid var(--rf-danger-accent);
+}
+
+.rf-skills-card-header {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rf-skills-card.matched .rf-skills-card-header { color: var(--rf-success-text); }
+.rf-skills-card.missing .rf-skills-card-header { color: var(--rf-danger-text); }
+
+.rf-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.rf-chip.matched {
+  background: var(--rf-success-bg);
+  color: var(--rf-success-text);
+  border: 1px solid var(--rf-success-border);
+}
+
+.rf-chip.matched-pref {
+  background: #F0FDF4;
+  color: #15803D;
+  border: 1px solid #BBF7D0;
+}
+
+.rf-chip.unclassified {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+
+.rf-chip.missing {
+  background: var(--rf-danger-bg);
+  color: var(--rf-danger-text);
+  border: 1px solid var(--rf-danger-border);
+}
+
+/* Requirements & Project Grid */
+.rf-req-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.rf-req-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.rf-req-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.rf-status-pill.satisfied { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.rf-status-pill.unverified { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+.rf-status-pill.unavailable { background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; }
+
+/* Relevant Projects List */
+.rf-projects-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.rf-project-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.rf-project-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rf-project-icon {
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.rf-project-info {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.rf-project-info strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.rf-project-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #EEF2FF;
+  color: #4338CA;
+  margin-left: 6px;
+}
+
+/* Intelligent Improvement Suggestions Card */
+.rf-suggestions-card {
+  background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
+  border: 1px solid var(--rf-info-border);
+  border-left: 5px solid var(--rf-info-accent);
+}
+
+.rf-suggestions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rf-suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.04);
+}
+
+.rf-suggestion-num {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.rf-suggestion-text {
+  font-size: 13.5px;
+  color: #1E3A8A;
+  line-height: 1.55;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Encouraging Career Growth Banner */
+.rf-growth-banner {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+.rf-growth-content h3 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #FFFFFF;
+}
+
+.rf-growth-content p {
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.92;
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.rf-growth-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rf-growth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.rf-growth-btn.primary {
+  background: #FFFFFF;
+  color: #047857;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rf-growth-btn.primary:hover {
+  background: #F0FDF4;
+  transform: translateY(-1px);
+}
+
+.rf-growth-btn.secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.rf-growth-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Empty / Error State */
+.rf-empty-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.rf-empty-icon {
+  font-size: 44px;
+  margin-bottom: 16px;
+}
+
+.rf-empty-card h3 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 8px;
+}
+
+.rf-empty-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin: 0 0 20px;
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass — Student Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}" />
+</head>
+<body>
+
+  <div class="page-shell">
+
+    <!-- ============= LEFT SIDEBAR (Brand Panel) ============= -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <div class="brand">
+          <div class="brand-logo">🧭</div>
+          <span class="brand-name">CareerCompass</span>
+        </div>
+
+        <h1 class="sidebar-heading">Welcome back.<br>Let's keep building.</h1>
+        <p class="sidebar-subtext">
+          Sign in to pick up where you left off — your matches,
+          skill insights, and saved roles are waiting.
+        </p>
+
+        <ul class="sidebar-features">
+          <li><span class="feature-icon">✓</span> Personalized career recommendations</li>
+          <li><span class="feature-icon">✓</span> Skill-gap analysis powered by AI</li>
+          <li><span class="feature-icon">✓</span> Curated internships & job matches</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">© 2026 CareerCompass. All rights reserved.</div>
+    </aside>
+
+    <!-- ============= RIGHT PANEL (Login Form) ============= -->
+    <main class="form-panel">
+      <div class="form-card">
+
+        <div class="form-card-header">
+          <h2>Sign in to your account</h2>
+          <p>Enter your details to continue</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+          <div class="field-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+            <span class="error-msg" id="err-email"></span>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="password">Password</label>
+              <button type="button" class="forgot-link" id="forgotPasswordBtn">Forgot password?</button>
+            </div>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">👁</button>
+            </div>
+            <span class="error-msg" id="err-password"></span>
+          </div>
+
+          <div class="field-group remember-row">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="rememberMe" name="remember_me" />
+              <span class="checkbox-box"></span>
+              <span class="checkbox-label">Remember me</span>
+            </label>
+          </div>
+
+          <span class="error-msg general-error" id="err-general"></span>
+
+          <div class="step-actions">
+            <button type="submit" class="btn-primary" id="submitBtn">
+              <span class="btn-text">Sign In</span>
+              <span class="btn-spinner" id="btnSpinner"></span>
+            </button>
+          </div>
+        </form>
+
+        <p class="login-redirect">
+          Don't have an account? <a href="{{ url_for('register') }}">Create one</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Forgot Password Modal (dummy) -->
+  <div class="modal-overlay" id="forgotModalOverlay">
+    <div class="modal-card">
+      <h3>Reset your password</h3>
+      <p>Enter your email and we'll send you a link to reset your password.</p>
+      <div class="field-group">
+        <label for="resetEmail">Email Address</label>
+        <input type="email" id="resetEmail" placeholder="you@example.com" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeModalBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="sendResetBtn">
+          <span class="btn-text">Send Reset Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

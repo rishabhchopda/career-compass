@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass — Manage Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body>
+
+  <div class="a-shell">
+
+    <!-- ============= SIDEBAR ============= -->
+    <aside class="a-sidebar">
+      <div>
+        <div class="a-brand">
+          <div class="a-brand-logo">🧭</div>
+          <div class="a-brand-text">
+            <span class="a-brand-name">CareerCompass</span>
+            <span class="a-brand-tagline">Admin Portal</span>
+          </div>
+        </div>
+
+        <nav class="a-nav-list">
+          <a href="{{ url_for('admin_dashboard') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg></span>
+            <span class="a-nav-label">Dashboard</span>
+          </a>
+          <a href="{{ url_for('admin_students') }}" class="a-nav-item active">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="a-nav-label">Students</span>
+          </a>
+          <a href="{{ url_for('admin_recruiters') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6M9 11h.01M15 11h.01M9 15h.01M15 15h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="a-nav-label">Recruiters</span>
+          </a>
+          <a href="{{ url_for('admin_company_registrations') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3h10l4 4v14H5zM15 3v5h5M8 13h8M8 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="a-nav-label">Company Registrations</span>
+          </a>
+          <a href="{{ url_for('admin_jobs') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2h4a1 1 0 011 1v3H4V7a1 1 0 011-1h4zM4 12h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7z" fill="currentColor"/></svg></span>
+            <span class="a-nav-label">Jobs</span>
+          </a>
+          <a href="{{ url_for('admin_system') }}" class="a-nav-item">
+            <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M4 19V9l5-4 5 4v10M14 19V5l6 4v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="a-nav-label">System Overview</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="a-sidebar-bottom">
+        <a href="{{ url_for('admin_logout') }}" class="a-nav-item a-logout-item">
+          <span class="a-nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10 3H5a2 2 0 00-2 2v14a2 2 0 002 2h5v-2H5V5h5V3zm4.6 4L13.2 8.4 15.8 11H8v2h7.8l-2.6 2.6L14.6 17 20 12l-5.4-5z" fill="currentColor"/></svg></span>
+          <span class="a-nav-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============= MAIN CONTENT ============= -->
+    <main class="a-main">
+
+      <header class="a-header">
+        <div>
+          <h1>Manage Students</h1>
+          <p>View and manage all registered students.</p>
+        </div>
+      </header>
+
+      <div class="a-card">
+        {% if students %}
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Career Type</th>
+                <th>Target Role</th>
+                <th>Registered Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in students %}
+              <tr>
+                <td>#{{ student['id'] }}</td>
+                <td class="a-cell-title">{{ student['first_name'] }} {{ student['last_name'] }}</td>
+                <td>{{ student['email'] }}</td>
+                <td>{{ student['career_type'] }}</td>
+                <td>{{ student['target_role'] }}</td>
+                <td>{{ student['created_at'] }}</td>
+                <td>
+                  <div class="a-table-actions">
+                    <a href="{{ url_for('admin_view_student', student_id=student['id']) }}" class="a-btn-icon">View</a>
+                    <button type="button" class="a-btn-danger"
+                      data-delete-url="/api/admin/students/{{ student['id'] }}/delete"
+                      data-delete-name="{{ student['first_name'] }} {{ student['last_name'] }}">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="a-empty-state">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <p>No students have registered yet.</p>
+        </div>
+        {% endif %}
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Delete Confirmation Modal (generic, shared via admin.js) -->
+  <div class="a-modal-overlay" id="deleteModalOverlay">
+    <div class="a-modal-card">
+      <div class="a-modal-header">
+        <h3>Delete Student</h3>
+        <button type="button" class="a-modal-close" id="closeDeleteModalBtn">&times;</button>
+      </div>
+      <p id="deleteModalMessage" style="color:var(--a-text-muted); font-size:13.5px;"></p>
+      <div class="a-modal-actions">
+        <button type="button" class="a-btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="a-btn-primary" id="confirmDeleteBtn" style="background:var(--a-error);">
+          <span class="a-btn-text">Delete</span>
+          <span class="a-btn-spinner"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="a-toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

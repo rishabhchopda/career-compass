@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ============= SIDEBAR (same structure as Dashboard) ============= -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo">🧭</div>
+          <div class="brand-text">
+            <span class="brand-name">CareerCompass</span>
+            <span class="brand-tagline">Smart Job Portal</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a href="{{ url_for('dashboard') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="{{ url_for('jobs_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2h4a1 1 0 011 1v3H4V7a1 1 0 011-1h4zM4 12h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7zM9 6h6V4H9v2z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Jobs</span>
+          </a>
+          <a href="{{ url_for('resume_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h9l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm8 1.5V8h4.5L14 3.5zM7 12h10v1.5H7V12zm0 4h10v1.5H7V16zm0-8h5v1.5H7V8z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Resume</span>
+          </a>
+          <a href="{{ url_for('resume_builder_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M14.06 4.94l3.75 3.75L7.5 19H3.75v-3.75L14.06 4.94zm4.98-1a1 1 0 010 1.41l-2.1 2.1-3.75-3.75 2.1-2.1a1 1 0 011.41 0l2.34 2.34z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Resume Builder</span>
+          </a>
+          <a href="{{ url_for('resume_ai_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2zm6 13l1.2 2.8L22 19l-2.8 1.2L18 23l-1.2-2.8L14 19l2.8-1.2L18 15zM4 16l.9 2.1L7 19l-2.1.9L4 22l-.9-2.1L1 19l2.1-.9L4 16z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Resume AI</span>
+          </a>
+          <a href="{{ url_for('job_match_page') }}" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-label">Job Match</span>
+          </a>
+          <a href="{{ url_for('skill_gap_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Skill Gap</span>
+          </a>
+          <a href="{{ url_for('courses_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Courses</span>
+          </a>
+          <a href="{{ url_for('saved_jobs_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h12a1 1 0 011 1v18l-7-4-7 4V3a1 1 0 011-1z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Saved Jobs</span>
+          </a>
+          <a href="{{ url_for('application_tracker') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 2h10a1 1 0 011 1v18a1 1 0 01-1 1H7a1 1 0 01-1-1V3a1 1 0 011-1zm2 5h6V5H9v2zm0 4h6v-1.5H9V11zm0 4h6v-1.5H9V15zm0 4h4v-1.5H9V19z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Application Tracker</span>
+          </a>
+          <a href="{{ url_for('profile') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7v1H4v-1z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Profile</span>
+          </a>
+          <a href="{{ url_for('notifications_page') }}" class="nav-item">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2a6 6 0 00-6 6v4l-2 4h16l-2-4V8a6 6 0 00-6-6zm0 20a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22z" fill="currentColor"/></svg></span>
+            <span class="nav-label-row">
+              <span class="nav-label">Notifications</span>
+              <span class="nav-badge" id="navNotifBadge" style="display:none;"></span>
+            </span>
+          </a>
+          <a href="{{ url_for('settings') }}" class="nav-item active">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm8.4-3.5a8.4 8.4 0 00-.15-1.55l2.05-1.6-2-3.46-2.42.98a8.5 8.5 0 00-2.68-1.55L14.8 2h-4l-.4 2.32a8.5 8.5 0 00-2.68 1.55l-2.42-.98-2 3.46 2.05 1.6A8.4 8.4 0 003.6 12c0 .53.05 1.05.15 1.55l-2.05 1.6 2 3.46 2.42-.98a8.5 8.5 0 002.68 1.55L9.2 22h4l.4-2.32a8.5 8.5 0 002.68-1.55l2.42.98 2-3.46-2.05-1.6c.1-.5.15-1.02.15-1.55z" fill="currentColor"/></svg></span>
+            <span class="nav-label">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}" class="nav-item logout-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10 3H5a2 2 0 00-2 2v14a2 2 0 002 2h5v-2H5V5h5V3zm4.6 4L13.2 8.4 15.8 11H8v2h7.8l-2.6 2.6L14.6 17 20 12l-5.4-5z" fill="currentColor"/></svg></span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============= MAIN CONTENT ============= -->
+    <main class="main-content">
+
+      <header class="settings-header">
+        <h1>Settings</h1>
+        <p>Manage your account and preferences</p>
+      </header>
+
+      <!-- Tabs -->
+      <div class="tabs" id="tabs">
+        <button type="button" class="tab-btn active" data-tab="account">Account</button>
+        <button type="button" class="tab-btn" data-tab="notifications">Notifications</button>
+        <button type="button" class="tab-btn" data-tab="privacy">Privacy</button>
+        <button type="button" class="tab-btn" data-tab="appearance">Appearance</button>
+      </div>
+
+      <!-- ================= ACCOUNT TAB ================= -->
+      <section class="tab-panel active" data-panel="account">
+
+        <form id="accountForm" class="settings-card" novalidate>
+          <h2>Personal Information</h2>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" value="{{ student['first_name'] }}" />
+              <span class="error-msg" id="err-firstName"></span>
+            </div>
+            <div class="field-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" value="{{ student['last_name'] }}" />
+              <span class="error-msg" id="err-lastName"></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" value="{{ student['email'] }}" />
+              <span class="error-msg" id="err-email"></span>
+            </div>
+            <div class="field-group">
+              <label for="phone">Phone Number</label>
+              <input type="text" id="phone" placeholder="+91 98765 43210" value="{{ student['phone'] or '' }}" />
+              <span class="error-msg" id="err-phone"></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="location">Location</label>
+              <input type="text" id="location" placeholder="Bengaluru, India" value="{{ student['location'] or '' }}" />
+              <span class="error-msg" id="err-location"></span>
+            </div>
+            <div class="field-group">
+              <label for="website">Website</label>
+              <input type="text" id="website" placeholder="yourname.dev" value="{{ student['website'] or '' }}" />
+              <span class="error-msg" id="err-website"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="accountSaveBtn">
+            <span class="btn-text">Save Changes</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+
+        <form id="passwordForm" class="settings-card" novalidate>
+          <h2>Change Password</h2>
+          <p class="card-subtext">Use a strong password you haven't used elsewhere.</p>
+
+          <div class="field-group">
+            <label for="currentPassword">Current Password</label>
+            <div class="password-wrap">
+              <input type="password" id="currentPassword" placeholder="Enter current password" autocomplete="current-password" />
+              <button type="button" class="toggle-pw" data-target="currentPassword" aria-label="Show password">👁</button>
+            </div>
+            <span class="error-msg" id="err-currentPassword"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="newPassword">New Password</label>
+              <div class="password-wrap">
+                <input type="password" id="newPassword" placeholder="Minimum 8 characters" autocomplete="new-password" />
+                <button type="button" class="toggle-pw" data-target="newPassword" aria-label="Show password">👁</button>
+              </div>
+              <span class="error-msg" id="err-newPassword"></span>
+            </div>
+            <div class="field-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <div class="password-wrap">
+                <input type="password" id="confirmPassword" placeholder="Re-enter new password" autocomplete="new-password" />
+                <button type="button" class="toggle-pw" data-target="confirmPassword" aria-label="Show password">👁</button>
+              </div>
+              <span class="error-msg" id="err-confirmPassword"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="passwordSaveBtn">
+            <span class="btn-text">Update Password</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ================= NOTIFICATIONS TAB ================= -->
+      <section class="tab-panel" data-panel="notifications">
+        <form id="notificationsForm" class="settings-card">
+          <h2>Notification Preferences</h2>
+
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Email Notifications</span>
+              <span class="toggle-desc">Receive updates via email</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="emailNotifications" {% if notification_prefs.email_notifications %}checked{% endif %} />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Push Notifications</span>
+              <span class="toggle-desc">Get notified in your browser</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="pushNotifications" {% if notification_prefs.push_notifications %}checked{% endif %} />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Interview Alerts</span>
+              <span class="toggle-desc">Reminders for upcoming interviews</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="interviewAlerts" {% if notification_prefs.interview_alerts %}checked{% endif %} />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Application Updates</span>
+              <span class="toggle-desc">Status changes on your applications</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="applicationUpdates" {% if notification_prefs.application_updates %}checked{% endif %} />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Course Recommendations</span>
+              <span class="toggle-desc">Suggested courses based on skill gaps</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="courseRecommendations" {% if notification_prefs.course_recommendations %}checked{% endif %} />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" id="notificationsSaveBtn">
+            <span class="btn-text">Save Preferences</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ================= PRIVACY TAB ================= -->
+      <section class="tab-panel" data-panel="privacy">
+        <form id="privacyForm" class="settings-card">
+          <h2>Profile Visibility</h2>
+          <p class="card-subtext">Control who can see your profile and career details.</p>
+
+          <div class="choice-grid two-col" id="privacyGrid">
+            <button type="button" class="choice-card" data-value="public">
+              <span class="choice-icon">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+              <span class="choice-title">Public</span>
+              <span class="choice-desc">Visible to all recruiters and companies</span>
+            </button>
+            <button type="button" class="choice-card" data-value="private">
+              <span class="choice-icon">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 118 0v4" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+              <span class="choice-title">Private</span>
+              <span class="choice-desc">Only visible to companies you apply to</span>
+            </button>
+          </div>
+
+          <button type="submit" class="btn-primary" id="privacySaveBtn">
+            <span class="btn-text">Save Settings</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ================= APPEARANCE TAB ================= -->
+      <section class="tab-panel" data-panel="appearance">
+        <form id="appearanceForm">
+          <div class="settings-card">
+            <h2>Theme</h2>
+            <div class="choice-grid three-col" id="themeGrid">
+              <button type="button" class="theme-card" data-value="light">
+                <span class="theme-preview theme-preview-light"></span>
+                <span class="choice-title">Light</span>
+              </button>
+              <button type="button" class="theme-card" data-value="dark">
+                <span class="theme-preview theme-preview-dark"></span>
+                <span class="choice-title">Dark</span>
+              </button>
+              <button type="button" class="theme-card" data-value="system">
+                <span class="theme-preview theme-preview-system"></span>
+                <span class="choice-title">System</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h2>Font Size</h2>
+            <p class="card-subtext">Applies to this browser only.</p>
+            <div class="choice-grid three-col" id="fontSizeGrid">
+              <button type="button" class="pill-choice" data-value="small">Small</button>
+              <button type="button" class="pill-choice" data-value="medium">Medium</button>
+              <button type="button" class="pill-choice" data-value="large">Large</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="appearanceSaveBtn">
+            <span class="btn-text">Save Preference</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.__SETTINGS_DATA__ = {
+      theme: {{ (student['theme'] or 'light')|tojson }},
+      privacyMode: {{ (student['privacy_mode'] or 'public')|tojson }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/notification_badge.js') }}"></script>
+</body>
+</html>
