@@ -1,0 +1,45 @@
+﻿services:
+  - type: web
+    name: career-compass
+    runtime: docker
+    # Render Free tier: 512 MB RAM, 0.1 CPU, sleeps after 15 min idle.
+    # Docker runtime is required because we need Tesseract OCR (system package).
+    plan: free
+
+    # All secret values must be set as Environment Variables in the Render
+    # dashboard.  Never put real keys in render.yaml.
+    envVars:
+      - key: FLASK_ENV
+        value: production
+
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+
+      - key: FLASK_SECRET_KEY
+        sync: false          # Set in Render dashboard -> Generate value
+
+      - key: DATABASE_URL
+        sync: false          # Set in Render dashboard -> your Supabase connection string
+
+      - key: DATABASE_BACKEND
+        value: postgres
+
+      - key: SUPABASE_URL
+        sync: false
+
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+
+      - key: SUPABASE_RESUMES_BUCKET
+        value: careercompass-resumes
+
+      - key: GEMINI_API_KEY
+        sync: false
+
+      # ─── ML model memory guard ───────────────────────────────────────────
+      # Set to "1" to prevent the sentence-transformer model from loading at
+      # startup.  The model loads lazily on the first job-match request and
+      # the TF-IDF fallback covers the period before it loads.
+      # Set to "0" only if you upgrade to a paid Render plan (>=1 GB RAM).
+      - key: ML_MODEL_DISABLED
+        value: "0"           # CHANGE TO "1" IF YOU SEE OOM KILLS - see DEPLOYMENT.md

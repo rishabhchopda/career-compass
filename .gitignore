@@ -1,0 +1,18 @@
+﻿__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+.env
+migration_reports/
+.venv/
+venv/
+instance/test_careercompass.db
+# HuggingFace model cache (sentence-transformers downloads here locally)
+.cache/
+
+.env
+instance/
+*.db
+*.sqlite
+*.sqlite3
